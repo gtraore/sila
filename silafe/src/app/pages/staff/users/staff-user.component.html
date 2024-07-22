@@ -1,0 +1,11 @@
+<app-content-header 
+    [customIcon]="'icon-account'" 
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<app-user 
+    [model]="model" 
+    (onSubmitForm)="onSubmit($event)">
+</app-user>

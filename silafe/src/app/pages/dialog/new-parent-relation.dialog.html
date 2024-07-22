@@ -1,0 +1,100 @@
+<div mat-dialog-title>{{ title }}</div>
+
+<form [formGroup]="form" class="mat-dialog-body">
+    <mat-dialog-content>
+        <div fxLayout="column">
+            <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput placeholder="Nom *" formControlName="name" autofocus="true">
+                    <mat-error *ngIf="form.controls.name.errors?.required">Le nom est requis</mat-error>
+                    <mat-error *ngIf="form.controls.name.hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+                    <mat-error *ngIf="form.controls.name.hasError('maxlength')">Le nom doit avoir un maximum de 255 caractères</mat-error>
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput placeholder="Prénoms *" formControlName="firstNames" autofocus="true">
+                    <mat-error *ngIf="form.controls.firstNames.errors?.required">Les prénoms sont requis</mat-error>
+                    <mat-error *ngIf="form.controls.firstNames.hasError('minlength')">Les prénoms doivent avoir un minimum de 2 caractères</mat-error>
+                    <mat-error *ngIf="form.controls.firstNames.hasError('maxlength')">Les prénoms doivent avoir un maximum de 255 caractères</mat-error>
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <autocomplete placeholder="Nationalité *" [values]="countriesList" 
+                    idField="name" valueField="name" formControlName="nationality" [required]="true">
+                </autocomplete>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput placeholder="Profession *" formControlName="occupation" autofocus="true">
+                    <mat-error *ngIf="form.controls.occupation.errors?.required">La profession est requise</mat-error>
+                    <mat-error *ngIf="form.controls.occupation.hasError('minlength')">La profession doit avoir un minimum de 2 caractères</mat-error>
+                    <mat-error *ngIf="form.controls.occupation.hasError('maxlength')">La profession doit avoir un maximum de 255 caractères</mat-error>
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <mat-form-field class="w-100">
+                    <mat-select placeholder="Type *" formControlName="type">
+                        <mat-option *ngFor="let type of typeList" [value]="type.code">
+                            {{type.name}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="form.controls.type.errors?.required">Le type est requis</mat-error>
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput placeholder="Adresse" formControlName="address" autofocus="true">
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput placeholder="Tél portable" formControlName="mobilePhone" autofocus="true">
+                    <mat-error *ngIf="form.controls.mobilePhone.hasError('pattern')">Le numéro de téléphone portable n'a pas le bon format</mat-error>
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput placeholder="Tél fixe" formControlName="homePhone" autofocus="true">
+                    <mat-error *ngIf="form.controls.homePhone.hasError('pattern')">Le numéro de téléphone fixe n'a pas le bon format</mat-error>
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput placeholder="Email" formControlName="email" autofocus="true">
+                    <mat-error *ngIf="form.controls.email.hasError('invalidEmail')">Le format de l'email est invalide</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </mat-dialog-content>
+
+    <div mat-dialog-actions fxLayout="row" fxLayoutAlign="end" class="px-2">
+        <div class="cancelAction">
+            <button mat-raised-button #cancelButton 
+                (click)="onClose()"
+                (keydown.arrowright)="submitButton.focus()">
+                Annuler
+            </button>
+        </div>
+        <div class="submitAction">
+            <button mat-raised-button #submitButton
+                color="primary" 
+                (keydown.arrowleft)="cancelButton.focus()"
+                (click)="onConfirm()">
+                Ok
+            </button>
+        </div>
+    </div>
+</form>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+    <mat-icon>close</mat-icon>
+</button>

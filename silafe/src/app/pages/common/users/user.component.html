@@ -1,0 +1,76 @@
+<form [formGroup]="form">
+    <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-3 content-toolbar">
+        <div fxLayout="row"></div>
+        <div fxLayout="row">
+            <button mat-button type="button" preventDoubleClick (throttledClick)="onSubmit()">
+                <mat-icon>save</mat-icon> Enregistrer
+            </button>
+        </div>
+    </mat-toolbar>
+
+    <mat-card class="m-3 p-2">
+        <mat-card-content>
+            <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">
+
+                <ng-container *ngIf="!isCreation()">
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2"></div>
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-slide-toggle formControlName="status" class="my-3" labelPosition="before">
+                            {{form.controls.status.value ? 'Actif' : 'Inactif'}}
+                        </mat-slide-toggle>
+                    </div>
+                </ng-container>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">person</mat-icon>
+                        <input matInput placeholder="Prénom *" formControlName="firstname" autofocus="true">
+                        <mat-error *ngIf="form.controls.firstname.errors?.required">Le prénom est requis</mat-error>
+                        <mat-error *ngIf="form.controls.firstname.hasError('minlength')">Le prénom doit avoir un minimum de 2 caractères</mat-error>
+                        <mat-error *ngIf="form.controls.firstname.hasError('maxlength')">Le prénom doit avoir un maximum de 255 caractères</mat-error>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">person</mat-icon>
+                        <input matInput placeholder="Nom *" formControlName="name">
+                        <mat-error *ngIf="form.controls.name.errors?.required">Le nom est requis</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('maxlength')">Le nom doit avoir un maximum de 255 caractères</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">mail</mat-icon>
+                        <input matInput placeholder="Email *" formControlName="email">
+                        <mat-error *ngIf="form.controls.email.errors?.required">L'email est requis</mat-error>
+                        <mat-error *ngIf="form.controls.email.hasError('invalidEmail')">Le format de l'email est invalide</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">person</mat-icon>
+                        <input matInput placeholder="Identifiant *" formControlName="identifier">
+                        <mat-error *ngIf="form.controls.identifier.errors?.required">L'identifiant est requis</mat-error>
+                        <mat-error *ngIf="form.controls.identifier.hasError('minlength')">L'identifiant doit avoir un minimum de 3 caractères</mat-error>
+                        <mat-error *ngIf="form.controls.identifier.hasError('maxlength')">L'identifiant doit avoir un maximum de 255 caractères</mat-error>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Accès *" formControlName="access">
+                            <mat-option *ngFor="let access of accessList" [value]="access.code">
+                                {{access.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="form.controls.access.errors?.required">L'accès est requis</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</form>

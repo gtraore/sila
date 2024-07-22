@@ -1,0 +1,46 @@
+<app-content-header 
+    [customIcon]="'icon-export'"
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<mat-card class="exportResult mat-card-p-0 m-3">
+    <mat-card-content>
+        <div fxLayout="column" class="p-2">
+            <div fxFlex="100" class="p-2 text" fxLayoutAlign="center" >
+                Exportez des données maintenant!
+            </div>
+
+            <div fxFlex="100" class="p-2" fxLayoutAlign="center">
+                <span class="downloadfile-icon"></span>
+            </div>
+
+            <div fxFlex="100" class="p-2 text" fxLayoutAlign="center" >
+                Cliquez sur un des boutons ci-dessous pour commencer
+            </div>
+
+            <div fxFlex="100" class="p-2" fxLayoutAlign="center">
+
+                <button color="primary" mat-raised-button="" type="button" class="mat-raised-button mat-primary" ng-reflect-color="primary" (click)="onClickExportButtonStudent()">
+                    <span class="mat-button-wrapper">Élèves</span>
+                    <div class="mat-button-ripple mat-ripple" matripple="" ng-reflect-centered="false" ng-reflect-disabled="false" ng-reflect-trigger="[object HTMLButtonElement]"></div>
+                    <div class="mat-button-focus-overlay"></div>
+                </button>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <button color="primary" mat-raised-button="" type="button" class="mat-raised-button mat-primary" ng-reflect-color="primary" (click)="onClickExportButtonClasse()">
+                    <span class="mat-button-wrapper">Classes</span>
+                    <div class="mat-button-ripple mat-ripple" matripple="" ng-reflect-centered="false" ng-reflect-disabled="false" ng-reflect-trigger="[object HTMLButtonElement]"></div>
+                    <div class="mat-button-focus-overlay"></div>
+                </button>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <button color="primary" mat-raised-button="" type="button" class="mat-raised-button mat-primary" ng-reflect-color="primary" (click)="onClickExportButtonTeacher()">
+                    <span class="mat-button-wrapper">Professeurs</span>
+                    <div class="mat-button-ripple mat-ripple" matripple="" ng-reflect-centered="false" ng-reflect-disabled="false" ng-reflect-trigger="[object HTMLButtonElement]"></div>
+                    <div class="mat-button-focus-overlay"></div>
+                </button>
+
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>

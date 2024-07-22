@@ -1,0 +1,49 @@
+.arrow-container ~ .arrow-container {
+    margin-left: -20px;
+}
+.arrow-container {
+    position: relative;
+    display: inline-block;
+
+    > div {
+        float: left;
+        position: relative;
+    }
+    .arrow-left {
+        display: inline-block;
+        border-top: 40px solid $blue-color;
+        border-bottom: 40px solid $blue-color;
+        border-left: 25px solid transparent;
+    }
+    .arrow-ctr {
+        width: 150px;
+        background: $blue-color;
+        color: #fff;
+        height: 80px;
+        text-align: center;
+        display: table;
+        div {
+            display: table-cell;
+            vertical-align: middle;
+        }
+    }
+    .arrow-right {
+        display: inline-block;
+        border-top: 40px solid transparent;
+        border-bottom: 40px solid transparent;
+        border-left: 25px solid $blue-color;
+    }
+
+    &.active {
+        .arrow-left {
+            border-top: 40px solid $orange-color;
+            border-bottom: 40px solid $orange-color;
+        }
+        .arrow-ctr {
+            background: $orange-color;
+        }
+        .arrow-right {
+            border-left: 25px solid $orange-color;
+        }
+    }
+}

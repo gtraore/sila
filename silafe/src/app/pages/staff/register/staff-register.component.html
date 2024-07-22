@@ -1,0 +1,89 @@
+<form [formGroup]="form" fxLayout="row" fxLayoutAlign="center center" class="h-100">
+    <div fxFlex="90" fxFlex.sm="70" fxFlex.gt-sm="50">
+        <app-content-header 
+            [icon]="'person_add'" 
+            [title]="'Enregistrement'" 
+            [hideBreadcrumb]="true"
+            [hasBgImage]="true" 
+            [class]="'py-4'"
+            layout="column"></app-content-header>            
+        
+        <div fxLayout="column" class="mat-elevation-z6 mb-3 pb-3">
+            <div class="p-3">
+                <a mat-button routerLink="/staff/login" color="accent" class="w-100">Déjà un compte? Connectez-vous!</a>
+            </div>
+
+            <div fxLayout="row wrap" class="px-2">
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">person</mat-icon>
+                        <input matInput placeholder="Prénom *" formControlName="firstname" autofocus="true">
+                        <mat-error *ngIf="form.controls.firstname.errors?.required">Le prénom est requis</mat-error>
+                        <mat-error *ngIf="form.controls.firstname.hasError('minlength')">Le prénom doit avoir un minimum de 2 caractères</mat-error>
+                        <mat-error *ngIf="form.controls.firstname.hasError('maxlength')">Le prénom doit avoir un maximum de 255 caractères</mat-error>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">person</mat-icon>
+                        <input matInput placeholder="Nom *" formControlName="name">
+                        <mat-error *ngIf="form.controls.name.errors?.required">Le nom est requis</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('maxlength')">Le nom doit avoir un maximum de 255 caractères</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">mail</mat-icon>
+                        <input matInput placeholder="Email *" formControlName="email" maxlength="255">
+                        <mat-error *ngIf="form.controls.email.errors?.required">L'email est requis</mat-error>
+                        <mat-error *ngIf="form.controls.email.hasError('invalidEmail')">Le format de l'email est invalide</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Accès *" formControlName="access">
+                            <mat-option *ngFor="let access of accessList" [value]="access.code">
+                                {{access.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="form.controls.access.errors?.required">L'accès est requis</mat-error>
+                    </mat-form-field>
+                </div>
+        
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">person</mat-icon>
+                        <input matInput placeholder="Identifiant *" formControlName="identifier">
+                        <mat-error *ngIf="form.controls.identifier.errors?.required">L'identifiant est requis</mat-error>
+                        <mat-error *ngIf="form.controls.identifier.hasError('minlength')">L'identifiant doit avoir un minimum de 3 caractères</mat-error>
+                        <mat-error *ngIf="form.controls.identifier.hasError('maxlength')">L'identifiant doit avoir un maximum de 255 caractères</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">lock</mat-icon>
+                        <input matInput placeholder="Mot de passe *" formControlName="password" type="password" minlength="6" maxlength="60">
+                        <mat-error *ngIf="form.controls.password.errors?.required">Le mot de passe est requis</mat-error>
+                        <mat-error *ngIf="form.controls.password.hasError('invalidPassword')">Le mot de passe doit contenir au minimum 6 caractères composés de chiffres, lettres dont une en majuscule</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">lock</mat-icon>
+                        <input matInput placeholder="Confirmation *" formControlName="confirmPassword" type="password">
+                        <mat-error *ngIf="form.controls.confirmPassword.errors?.required">La confirmation du mot de passe est requise</mat-error>
+                        <mat-error *ngIf="form.controls.confirmPassword.hasError('mustEqual')">La confirmation du nouveau mot de passe est incorrecte</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <button preventDoubleClick mat-raised-button color="primary" class="mat-elevation-z6 w-100 mt-3" type="button" (throttledClick)="onSubmit()">M'ENREGISTRER</button>
+            </div>
+        </div>
+    </div>
+</form>

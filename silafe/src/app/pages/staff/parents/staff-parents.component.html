@@ -1,0 +1,122 @@
+<app-content-header 
+    [customIcon]="'icon-online-learning'"
+    [title]="title"
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>
+
+<mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-2 content-toolbar">
+    <div fxLayout="row">
+        <button mat-button (click)="newParent()">
+            <mat-icon>add</mat-icon> Ajouter
+        </button>
+    </div>
+    <div fxLayout="row">
+        <button mat-button (click)="clearFilters()">
+            <mat-icon>replay</mat-icon> Éffacer filtres
+        </button>
+        <button mat-button (click)="onClickExportButton()">
+            <mat-icon>import_export</mat-icon> Exporter
+        </button>
+    </div>
+</mat-toolbar>
+
+<form [formGroup]="searchForm" fxLayout="column" class="px-2 pt-2">
+    <div fxLayout="row wrap">
+
+        <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #name formControlName="name" placeholder="Recherche par nom...">
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #firstNames formControlName="firstNames" placeholder="Recherche par prénoms...">
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <mat-form-field class="w-100">
+                <mat-select placeholder="Statut" formControlName="status">
+                    <mat-option *ngFor="let status of statusList" [value]="status.code">
+                        {{status.name}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <autocomplete placeholder="Nationalité" [values]="countries" 
+                idField="name" valueField="name" formControlName="nationality">
+            </autocomplete>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #occupation formControlName="occupation" placeholder="Profession">
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #address formControlName="address" placeholder="Adresse">
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #mobilePhone formControlName="mobilePhone" placeholder="Téléphone portable">
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #homePhone formControlName="homePhone" placeholder="Téléphone fixe">
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #email formControlName="email" placeholder="Email">
+            </mat-form-field>
+        </div>
+    </div>
+
+    <ngx-datatable
+        class="material mx-2 mb-2"
+        [columnMode]="'force'"
+        [headerHeight]="50"
+        [footerHeight]="50"
+        [rowHeight]="'auto'"
+        [rows]="pageRows"
+        [count]="total"
+        [offset]="pageOffset"
+        [limit]="pageSize"
+        [externalPaging]="true"
+        (page)="onChangePage($event)"
+        [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}"
+        [loadingIndicator]="loadingIndicator">
+
+        <ngx-datatable-column name="Nom" prop="name">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+        </ngx-datatable-column>
+        
+        <ngx-datatable-column name="Prénoms" prop="firstNames">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.firstNames}}</ng-template>
+        </ngx-datatable-column>
+  
+        <ngx-datatable-column name="Profession" prop="occupation">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.occupation}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Action" [sortable]="false">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+                <a (click)="open(row)" class="orange-color">Ouvrir</a>
+                <div *ngIf="isAdmin">
+                    <a (click)="delete(row)" class="orange-color">Supprimer</a>
+                </div>
+            </ng-template>
+        </ngx-datatable-column>
+    </ngx-datatable>
+</form>

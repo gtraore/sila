@@ -1,0 +1,167 @@
+.menu-icon {
+    height: 38px;
+    width: 38px;
+    display: inline-block;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.icon-school {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/001-school.svg');
+}
+
+.icon-test {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/002-test.svg');
+}
+
+.icon-books {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/003-books.svg');
+}
+
+.icon-open-book {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/004-open-book.svg');
+}
+
+.icon-diploma {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/005-diploma.svg');
+}
+
+.icon-cap {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/006-cap.svg');
+}
+
+.icon-direction {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/007-direction.svg');
+}
+
+.icon-online-learning {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/008-online-learning.svg');
+}
+
+.icon-account {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/009-account.svg');
+}
+
+.icon-clipboard {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/010-clipboard.svg');
+}
+
+.icon-school-1 {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/011-school-1.svg');
+}
+
+.icon-price {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/012-price.svg');
+}
+
+.icon-uploadfile {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/001-download.svg');
+}
+
+.icon-contract {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/001-contract.svg');
+}
+
+.icon-track {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/001-track.svg');
+}
+
+.icon-student {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/001-student.svg');
+}
+
+.icon-target {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/002-target.svg');
+}
+
+.icon-management {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/management.svg');
+}
+
+.icon-academic-year {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/Année Scolaire.svg');
+}
+
+.icon-level {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/Niveau.svg');
+}
+
+.icon-money {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/Money.svg');
+}
+
+.icon-finance {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/Finance.svg');
+}
+
+.icon-savings {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/Savings.svg');
+}
+
+.icon-parameters {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/Parameters.svg');
+}
+
+.icon-export {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/Export.svg');
+}
+
+.icon-import {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/Import.svg');
+}
+
+.icon-report {
+    @extend .menu-icon;
+    background-image: url('/assets/icons/Report.svg');
+}
+
+.uploadfile-icon {
+    display: inline-block;
+    height: 115px;
+    width: 125px;
+    background-image: url('/assets/icons/001-download.svg');
+    background-size: cover;
+}
+
+.downloadfile-icon {
+    display: inline-block;
+    height: 115px;
+    width: 125px;
+    background-image: url('/assets/icons/001-upload.svg');
+    background-size: cover;
+}
+
+.mat-icon.material-icons.default-user {
+    color: $orange-color;
+    width: 120px;
+    height: 120px;
+    font-size: 120px;
+}
+
+

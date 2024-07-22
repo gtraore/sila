@@ -1,0 +1,44 @@
+<mat-sidenav-container class="h-100">
+    <div fxLayout="row wrap" fxLayoutAlign="center center" class="h-100">
+        <div fxFlex="100" fxLayout="column" fxLayoutAlign="center center">
+            <img src="/assets/img/logo.png" class="logo-sila" />
+        </div>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" fxFlex="90" fxFlex.gt-sm="40" fxFlex.sm="60" class="mat-elevation-z6">
+            <app-content-header 
+                [title]="'Connexion'"
+                [hideBreadcrumb]="true"
+                [hasBgImage]="true" 
+                [class]="'py-4'"
+                layout="column"></app-content-header>       
+            <div class="p-3" fxLayout="column" fxLayoutAlign="center center">
+                <mat-form-field class="w-100">
+                    <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">person</mat-icon>
+                    <input matInput placeholder="Identifiant" formControlName="identifier">
+                    <mat-error *ngIf="form.controls.identifier.errors?.required">L'identifiant est requis</mat-error>
+                    <mat-error *ngIf="form.controls.identifier.hasError('minlength')">L'identifiant doit avoir un minimum de 3 caractères</mat-error>
+                    <mat-error *ngIf="form.controls.identifier.hasError('maxlength')">L'identifiant doit avoir un maximum de 255 caractères</mat-error>
+                </mat-form-field>
+                <mat-form-field class="w-100">
+                    <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">lock</mat-icon>
+                    <input matInput placeholder="Mot de passe" formControlName="password" type="password" minlength="6">
+                    <mat-error *ngIf="form.controls.password.errors?.required">Le mot de passe est requis</mat-error>
+                    <mat-error *ngIf="form.controls.password.hasError('minlength')">Le mot de passe doit avoir un minimum de 6 caractères</mat-error>
+                    <mat-error *ngIf="form.controls.identifier.hasError('maxlength')">Le mot de passe doit avoir un maximum de 60 caractères</mat-error>
+                </mat-form-field>
+
+                <a mat-button routerLink="../../retrieve-password" color="accent" class="w-100 mb-2">Mot de passe oublié? Récupérez-le!</a>
+                <button mat-raised-button color="primary" class="mat-elevation-z6 w-100" type="submit">
+                    <div class="lds-ring-login">
+                        <div class="lds-ring" *ngIf="loading">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <span>ME CONNECTER</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</mat-sidenav-container>

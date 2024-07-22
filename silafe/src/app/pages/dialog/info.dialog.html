@@ -1,0 +1,21 @@
+<div mat-dialog-title>{{data.title}}</div>
+
+<div class="mat-dialog-body">
+    <mat-dialog-content>
+        <div fxLayout="row wrap">
+            <div fxFlex="100"class="px-2 mb-3 text-center">
+                {{data.message}}
+            </div>
+        </div>  
+    </mat-dialog-content>
+
+    <div mat-dialog-actions fxLayout="row" fxLayoutAlign="center" class="px-2">
+        <div>
+            <button mat-raised-button (click)="onClose()">OK</button>
+        </div>
+    </div>
+</div>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+    <mat-icon>close</mat-icon>
+</button>

@@ -1,0 +1,116 @@
+<app-content-header 
+    [customIcon]="'icon-price'"
+    [title]="title"
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>
+
+<mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-2 content-toolbar">
+    <div fxLayout="row">
+        <button mat-button (click)="newCost()">
+            <mat-icon>add</mat-icon> Ajouter
+        </button>
+    </div>
+</mat-toolbar>
+
+<form [formGroup]="searchForm" fxLayout="column" class="px-2 pt-2">
+    <div fxLayout="row wrap">
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <mat-form-field class="w-100">
+                <mat-select placeholder="Type" formControlName="type">
+                    <mat-option *ngFor="let type of typeList" [value]="type.code">
+                        {{type.name}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <mat-form-field class="w-100">
+                <mat-select placeholder="Période" formControlName="frequency">
+                    <mat-option *ngFor="let frequency of frequencyList" [value]="frequency.code">
+                        {{frequency.name}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <mat-form-field class="w-100">
+                <mat-select placeholder="Statut" formControlName="status">
+                    <mat-option *ngFor="let status of statusList" [value]="status.code">
+                        {{status.name}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <autocomplete placeholder="Section" [values]="sections" 
+                idField="id" valueField="name" formControlName="section">
+            </autocomplete>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <autocomplete placeholder="Niveau" [values]="levels" 
+                idField="id" valueField="name" formControlName="level">
+            </autocomplete>
+        </div>
+        
+        <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+            <autocomplete placeholder="Année scolaire" [values]="academicYears" 
+                idField="id" valueField="name" formControlName="academicYear">
+            </autocomplete>
+        </div>
+
+    </div>
+    <ngx-datatable
+        class="material mx-2 mb-2"
+        [columnMode]="'force'"
+        [headerHeight]="50"
+        [footerHeight]="50"
+        [rowHeight]="'auto'"
+        [rows]="pageRows"
+        [count]="total"
+        [offset]="pageOffset"
+        [limit]="pageSize"
+        [externalPaging]="true"
+        (page)="onChangePage($event)"
+        [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}"
+        [loadingIndicator]="loadingIndicator">
+        <ngx-datatable-column name="Type" prop="type">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{toTypeName(row.type)}}</ng-template>
+        </ngx-datatable-column>
+        
+        <ngx-datatable-column name="Nom" prop="name">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Montant (FCFA)" prop="amount">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.amount| number:'1.0-2':'fr' }}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Période" prop="frequence">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{toFrequencyName(row.frequence)}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Section" prop="sectionName">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.sectionName}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Niveau" prop="levelName">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.levelName}}</ng-template>
+        </ngx-datatable-column>
+    
+        <ngx-datatable-column name="Année scolaire" prop="academicYearName">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.academicYearName}}</ng-template>
+        </ngx-datatable-column>
+  
+        <ngx-datatable-column name="Action" [sortable]="false">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+                <a (click)="open(row)" class="orange-color">Ouvrir</a>
+            </ng-template>
+        </ngx-datatable-column>
+    </ngx-datatable>
+</form>

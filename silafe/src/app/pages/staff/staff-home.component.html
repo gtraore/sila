@@ -1,0 +1,150 @@
+<app-content-header 
+    [icon]="'home'" 
+    [title]="title"
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>
+
+<div *ngIf="authService.isManager() || authService.isAdministrator() || authService.isSystem()" fxLayout="row wrap">
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-indigo team-member">
+            <img src="assets/icons/001-student.svg" alt="Élèves" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Élèves</h3>
+                <a (click)="Inscription()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-green team-member">
+            <img src="assets/icons/Money.svg" alt="Transactions" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Transactions</h3>
+                <a (click)="Transactions()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-amber team-member">
+            <img src="assets/icons/002-test.svg" alt="États financiers" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>États financiers</h3>
+                <a (click)="FinancialState()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+</div>
+
+<div *ngIf="authService.isFinancial()" fxLayout="row wrap">
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-indigo team-member">
+            <img src="assets/icons/001-student.svg" alt="Élèves" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Élèves</h3>
+                <a (click)="Students()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-green team-member">
+            <img src="assets/icons/Money.svg" alt="Transactions" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Transactions</h3>
+                <a (click)="Transactions()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-amber team-member">
+            <img src="assets/icons/002-test.svg" alt="États financiers" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>États financiers</h3>
+                <a (click)="FinancialState()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+</div>
+
+<div *ngIf="authService.isPrimary() || authService.isSecondary()" fxLayout="row wrap">
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-indigo team-member">
+            <img src="assets/icons/010-clipboard.svg" alt="Inscription" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Inscription</h3>
+                <a (click)="Inscription()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-green team-member">
+            <img src="assets/icons/008-online-learning.svg" alt="Parents" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Parents</h3>
+                <a (click)="Parents()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-amber team-member">
+            <img src="assets/icons/009-account.svg" alt="Mon profil" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Mon profil</h3>
+                <a (click)="StaffProfile()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+</div>
+
+<div *ngIf="authService.isNursing()" fxLayout="row wrap">
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-indigo team-member">
+            <img src="assets/icons/001-student.svg" alt="Élèves" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Élèves</h3>
+                <a (click)="Students()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-green team-member">
+            <img src="assets/icons/008-online-learning.svg" alt="Parents" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Parents</h3>
+                <a (click)="Parents()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+    <div fxFlex="100" fxFlex.xl="33.3" fxFlex.lg="33.3" fxFlex.md="50" fxFlex.sm="50" class="p-2">
+        <mat-card fxLayout="row" fxLayoutAlign="start center" class="p-1 gradient-amber team-member">
+            <img src="assets/icons/009-account.svg" alt="Mon profil" height="100px" width="100px">        
+            <div fxLayout="column" fxLayoutAlign="center center" class="w-100">
+                <h3>Mon profil</h3>
+                <a (click)="StaffProfile()" mat-icon-button>
+                    <mat-icon>exit_to_app</mat-icon>
+                </a>
+            </div>
+        </mat-card>
+    </div>
+</div>

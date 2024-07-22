@@ -1,0 +1,81 @@
+<app-content-header 
+    [customIcon]="'icon-books'" 
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-3 content-toolbar">
+        <div fxLayout="row"></div>
+        <div fxLayout="row">
+            <button mat-button type="submit">
+                <mat-icon>save</mat-icon> Enregistrer
+            </button>
+        </div>
+    </mat-toolbar>
+
+    <mat-card class="m-3 p-2">
+        <mat-card-content>
+            <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput placeholder="Nom *" formControlName="name" autofocus="true">
+                        <mat-error *ngIf="form.controls.name.errors?.required">Le nom est requis</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('maxlength')">Le nom doit avoir un maximum de 255 caractères</mat-error>
+                    </mat-form-field>
+                </div>
+                <div *ngIf="isCreation" fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <input #fileSelector (change)="fileChange(index,$event)" type="file" placeholder="Fichier *">
+                </div>
+
+                <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                    <mat-form-field class="w-100">
+                        <textarea  matInput placeholder="Description" formControlName="description"
+                            matTextareaAutosize 
+                            matAutosizeMinRows="1"
+                            matAutosizeMaxRows="5">
+                        </textarea>
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    <div *ngIf="!isCreation">
+        <div fxLayout="row" class="m-3 p-2">
+            <div *ngIf="!isCreation" fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                <input #fileSelector (change)="fileChange(index,$event)" type="file" placeholder="Fichier *">
+            </div>
+            <button mat-button type="button" (click)="addRevision()">
+                <mat-icon>edit</mat-icon> Nouvelle version
+            </button>
+        </div>
+        <ngx-datatable *ngIf="isMultipleVersions"
+            #table
+            class="material mx-3"
+            [limit]="10"
+            [columnMode]="'force'"
+            [headerHeight]="50"
+            [footerHeight]="50"
+            [rowHeight]="'auto'"
+            [rows]="revisions"
+            [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}">
+    
+            <ngx-datatable-column name="Version">
+                <ng-template let-row="row" ngx-datatable-cell-template>{{row.version}}</ng-template>
+            </ngx-datatable-column>
+    
+            <ngx-datatable-column name="Date">
+                <ng-template let-row="row" ngx-datatable-cell-template>{{row.creationDate}}</ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column name="Action" [sortable]="false">
+                <ng-template let-row="row" ngx-datatable-cell-template>
+                    <a (click)="downloadRevision(row)" class="orange-color"> Télécharger</a>
+                    <a (click)="deleteRevision(row)" class="orange-color"> Supprimer</a>
+                </ng-template>
+            </ngx-datatable-column>
+        </ngx-datatable>
+    </div>
+</form>

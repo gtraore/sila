@@ -1,0 +1,41 @@
+<ng-container *ngIf="multipleSelection; else singleAutoComplete">
+    <mat-form-field class="w-100">
+        <mat-chip-list #chipList>
+            <mat-chip *ngFor="let item of multipleSelectedValues;" [selectable]="true" [removable]="true"
+                (removed)="removeValue(item)" >
+                {{getDisplayName(item)}}
+                <mat-icon matChipRemove>cancel</mat-icon>
+            </mat-chip>
+            <input matInput [placeholder]="placeholder"
+                autocomplete="new-password"
+                #autoCompleteInput
+                #trigger="matAutocompleteTrigger"
+                [formControl]="autoCompleteControl"
+                [matChipInputFor]="chipList"
+                [matAutocomplete]="auto"
+                (click)="trigger.openPanel();"
+                />
+        </mat-chip-list>
+    </mat-form-field>
+</ng-container>
+
+<ng-template #singleAutoComplete>
+    <mat-form-field class="w-100">
+        <input matInput [placeholder]="placeholder"
+            autocomplete="new-password"
+            #autoCompleteInput
+            #trigger="matAutocompleteTrigger"
+            [formControl]="autoCompleteControl"
+            [matAutocomplete]="auto"
+            (click)="trigger.openPanel();"
+            (blur)="forceValueSelection()"
+            />
+        <mat-error *ngIf="autoCompleteControl.hasError('required')">{{placeholder}} est requis</mat-error>
+    </mat-form-field>
+</ng-template>
+
+<mat-autocomplete #auto="matAutocomplete" (optionSelected)="addValue($event)">
+    <mat-option *ngFor="let item of filteredValues | async" [value]="item">
+        {{item[valueField]}}
+    </mat-option>
+</mat-autocomplete>

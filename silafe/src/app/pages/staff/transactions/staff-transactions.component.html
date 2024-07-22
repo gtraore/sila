@@ -1,0 +1,376 @@
+<app-content-header 
+    [customIcon]="'icon-money'"
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<!--<mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-2 content-toolbar">
+    <div fxLayout="row">
+        <button mat-button (click)="clearAllBills()">
+            <mat-icon>check</mat-icon> Régler toutes
+        </button>
+    </div>
+</mat-toolbar>-->
+    
+<mat-tab-group color="accent" class="px-3 py-1" (selectedTabChange)="goToProcess($event)" fxLayoutAlign="center center">
+    <mat-tab label="Encaissements"></mat-tab>
+    <mat-tab label="Remboursements"></mat-tab>
+</mat-tab-group>
+
+<form [formGroup]="form">
+    <mat-card class="m-3 p-2">
+        <mat-card-content>
+            <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">                
+                <div fxFlex="100" fxFlex.gt-xs="33" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Année scolaire" formControlName="academicYear" (selectionChange)="onAcademicYearSelected()">
+                            <mat-option *ngFor="let academicYear of academicYears" [value]="academicYear.id">
+                                {{academicYear.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</form>
+
+<mat-horizontal-stepper [linear]="true" #stepper>
+    <mat-step fxLayout="column" class="px-2 pt-2">
+        <ng-template matStepLabel>Filtrez les élèves</ng-template>
+        <form [formGroup]="searchForm">
+            <div fxLayout="row wrap">
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput #matricule formControlName="matricule" placeholder="Recherche par matricule...">
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput #name formControlName="name" placeholder="Recherche par nom...">
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput #firstNames formControlName="firstNames" placeholder="Recherche par prénoms...">
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Statut" formControlName="status">
+                            <mat-option *ngFor="let status of statusList" [value]="status.code">
+                                {{status.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Sexe" formControlName="sex">
+                            <mat-option *ngFor="let sex of sexList" [value]="sex.code">
+                                {{sex.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Niveau" formControlName="level">
+                            <mat-option *ngFor="let level of levels" [value]="level.id">
+                                {{level.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <autocomplete placeholder="Classe" [values]="classes" 
+                        idField="id" valueField="name" formControlName="currentClass">
+                    </autocomplete>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <autocomplete placeholder="Nationalité" [values]="countries" 
+                        idField="name" valueField="name" formControlName="nationality">
+                    </autocomplete>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <autocomplete placeholder="Pays de naissance" [values]="countries" 
+                        idField="name" valueField="name" formControlName="birthCountry">
+                    </autocomplete>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput #birthDate formControlName="birthDate" placeholder="Date de naissance">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div fxLayoutAlign="center center">
+                <button mat-button matStepperNext>Suivant</button>
+            </div>
+        </form>
+    </mat-step>
+    <mat-step fxLayout="column" class="px-2 pt-2">
+        <ng-template matStepLabel>Sélectionnez l'élève</ng-template>
+        <form [formGroup]="studentForm" fxLayout="column" class="px-2 pt-2">
+            <div fxLayout="row wrap" fxLayoutAlign="center center">
+                <mat-select placeholder="Élève" fxFlex.gt-xs="50" formControlName="students" (selectionChange)="onStudentSelected()">
+                    <mat-option *ngFor="let student of pageRows" [value]="student.id">
+                        {{student.fullName}}
+                    </mat-option>
+                </mat-select>
+            </div>
+
+            <div fxLayoutAlign="center center">
+                <button mat-button matStepperPrevious>Précédent</button>
+                <button mat-button matStepperNext>Suivant</button>
+            </div>
+        </form>
+    </mat-step>
+    <mat-step fxLayout="column" class="px-2 pt-2">
+        <ng-template matStepLabel>Sélectionnez le frais</ng-template>
+        <form [formGroup]="costForm" fxLayout="column" class="px-2 pt-2">
+            <div fxLayout="row wrap" fxLayoutAlign="center center">
+                <mat-select placeholder="Frais" fxFlex.gt-xs="50" formControlName="costs" multiple>
+                    <mat-option #allSelected (click)="toggleAllFraisOptionsSelection()" [value]="0">Tous</mat-option>
+                    <mat-option *ngFor="let cost of costsList" [value]="cost.id" (click)="togglePerOneFraisOptions(allSelected.viewValue)">
+                        {{cost.fullName}}
+                    </mat-option>
+                </mat-select>
+            </div>
+        
+            <div fxLayoutAlign="center center">
+                <button mat-button matStepperPrevious>Précédent</button>
+                <button mat-button matStepperNext>Suivant</button>
+            </div>
+        </form>
+    </mat-step>
+
+    <mat-step fxLayout="column" class="px-2 pt-2">
+        <ng-template matStepLabel>Saisissez le montant</ng-template>
+        <form [formGroup]="amountForm" fxLayout="column" class="px-2 pt-2">
+            <div fxLayout="row wrap" fxLayoutAlign="center center">
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput placeholder="Montant" formControlName="amount" autofocus="true">
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Provenance" formControlName="paymentType" autofocus="true">
+                            <mat-option *ngFor="let paymentType of paymentTypeList" [value]="paymentType">
+                                {{paymentType}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div *ngIf="cashingProcess" fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput placeholder="Référence" formControlName="externalReference" autofocus="true">
+                    </mat-form-field>
+                </div>
+                
+                <div *ngIf="cashingProcess" fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">calendar_today</mat-icon>
+                        <input matInput [matDatepicker]="referenceDate" formControlName="referenceDate" placeholder="Date de référence" >
+                        <mat-datepicker-toggle matSuffix [for]="referenceDate"></mat-datepicker-toggle>
+                        <mat-datepicker #referenceDate disabled="false"></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+            </div>
+            
+            <div fxLayoutAlign="center center">
+                <button mat-button matStepperPrevious>Précédent</button>
+<!--                 <button *ngIf="cashingProcess" mat-button (click)="saveCashings()">Encaisser</button>
+                <button *ngIf="refundProcess" mat-button (click)="saveRefund()">Rembourser</button>
+ -->
+                <button *ngIf="cashingProcess" mat-button (click)="saveCashings()">
+                    <div class="lds-ring-login">
+                        <div class="lds-ring" *ngIf="loading">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <span>Encaisser</span>
+                </button>
+
+                <button *ngIf="refundProcess" mat-button (click)="saveRefund()">
+                    <div class="lds-ring-login">
+                        <div class="lds-ring" *ngIf="loading">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <span>Rembourser</span>
+                </button>
+            </div>
+        </form>
+    </mat-step>
+</mat-horizontal-stepper>
+
+<div *ngIf="studentSelected" class="p-2">
+    <mat-card class="mat-card-p-0 mx-3 mb-3">
+        <mat-card-content class="p-2">
+            <div fxFlex="100" fxFlex.gt-xs="100" class="studentInfo">
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Matricule : </span>
+                    <span>&nbsp;{{selectedStudent.matricule}}</span>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Nom : </span>
+                    <span>&nbsp;{{selectedStudent.name}}</span>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Prénom : </span>
+                    <span>&nbsp;{{selectedStudent.firstNames}}</span>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Reste à payer total : </span>
+                    <span>&nbsp;{{selectedStudent.debit| number:'1.0-2':'fr' }} FCFA</span>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Crédit total : </span>
+                    <span>&nbsp;{{selectedStudent.credit| number:'1.0-2':'fr' }} FCFA</span>
+                </div>
+                <div *ngIf="canUseCredit" fxLayoutAlign="center center">
+                    <button mat-raised-button color="primary" (click)="useCredits()">
+                        <mat-icon>attach_money</mat-icon> Utiliser le crédit
+                    </button>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Total sélectionné : </span>
+                    <span>&nbsp;{{subtotal| number:'1.0-2':'fr' }} FCFA</span>
+                </div>
+            </div>
+        </mat-card-content>
+        <mat-card-content *ngFor="let cost of selectedCosts" class="p-2">
+            <table style="width: 100%;">
+                <tr fxFlex="100" fxFlex.gt-xs="100" class="studentInfo">
+                    <td fxFlex="100" fxFlex.gt-xs="50" >
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Frais : </span>
+                            <span>&nbsp;{{cost.name}}</span>
+                        </div>
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Année : </span>
+                            <span>&nbsp;{{cost.academicYearName}}</span>
+                        </div>
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Montant : </span>
+                            <span>&nbsp;{{cost.amount| number:'1.0-2':'fr' }} FCFA</span>
+                        </div>
+                    </td>
+                    <td fxFlex="100" fxFlex.gt-xs="50">
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Part Ambassade : </span>
+                            <span>&nbsp;{{cost.ambassyAmount| number:'1.0-2':'fr' }} FCFA</span>
+                        </div>
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Part parent : </span>
+                            <span>&nbsp;{{cost.parentAmount| number:'1.0-2':'fr' }} FCFA</span>
+                        </div>
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Reste à payer : </span>
+                            <span>&nbsp;{{cost.debit| number:'1.0-2':'fr' }} FCFA</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </mat-card-content>
+    </mat-card>
+</div>
+<div *ngIf="studentSelected && isAdmin">
+    <table class="px-2" style="width: 100%;">
+        <tr>
+            <td>
+                <button mat-raised-button color="primary" (click)="updateTransactions()" class="pull-right mb-3">
+                    <mat-icon>save</mat-icon> Enregistrer
+                </button>
+            </td>
+        </tr>
+    </table>
+    <ngx-datatable
+        class="material mx-3"
+        [limit]="10"
+        [columnMode]="'force'"
+        [headerHeight]="50"
+        [footerHeight]="50"
+        [rowHeight]="'auto'"
+        [rows]="transactionsList"
+        [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}"
+        [selected]="selectedTransactions"
+        [selectionType]="'checkbox'">
+        <ngx-datatable-column
+            [width]="50"
+            [sortable]="false"
+            [canAutoResize]="false"
+            [draggable]="true"
+            [resizeable]="false"
+            [headerCheckboxable]="true"
+            [checkboxable]="true">
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Date">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.date}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Type">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.type}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Frais">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.cost}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Montant (FCFA)">
+            <ng-template ngx-datatable-cell-template let-row="row">
+                <input style="width: 100%;" type="text" [(ngModel)]="row.amount" [ngModelOptions]="{standalone: true}">
+            </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Provenance">
+            <ng-template ngx-datatable-cell-template let-row="row">
+                <mat-select style="width: 100%;" [(ngModel)]="row.paymentType" [ngModelOptions]="{standalone: true}">
+                    <mat-option *ngFor="let paymentType of paymentTypeList" [value]="paymentType">
+                        {{paymentType}}
+                    </mat-option>
+                </mat-select>
+            </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Référence">
+            <ng-template ngx-datatable-cell-template let-row="row">
+                <input style="width: 100%;" type="text" [(ngModel)]="row.externalReference" [ngModelOptions]="{standalone: true}">
+            </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column [width]="200" name="Date Référence">
+<!--             <ng-template ngx-datatable-cell-template let-row="row">
+                <div fxLayout="row">
+                    <input matInput [matDatepicker]="referenceDate" 
+                    [(ngModel)]="row.referenceDate" >
+                    <mat-datepicker-toggle matSuffix [for]="referenceDate"></mat-datepicker-toggle>
+                    <mat-datepicker #referenceDate disabled="false"></mat-datepicker>
+                </div>
+            </ng-template> -->
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.referenceDate}}</ng-template>
+        </ngx-datatable-column>
+    </ngx-datatable>
+</div>

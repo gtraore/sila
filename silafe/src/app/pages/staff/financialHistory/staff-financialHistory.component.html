@@ -1,0 +1,221 @@
+<app-content-header 
+    [customIcon]="'icon-clipboard'"
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+<mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-2 content-toolbar">
+    <div fxLayout="row">
+        <button mat-button (click)="clearFilters()">
+            <mat-icon>replay</mat-icon> Éffacer filtres
+        </button>
+    </div>
+</mat-toolbar>
+
+<ng-container>
+    <mat-card class="mat-card-p-0 m-3">
+        <mat-card-header fxLayoutAlign="center">
+            <mat-card-title class="my-2">Liste des élèves</mat-card-title>
+        </mat-card-header>
+        
+        <form [formGroup]="searchForm" fxLayout="column" class="px-2 pt-2">
+            <div fxLayout="row wrap">
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput #matricule formControlName="matricule" placeholder="Recherche par matricule...">
+                    </mat-form-field>
+                </div>
+        
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput #name formControlName="name" placeholder="Recherche par nom...">
+                    </mat-form-field>
+                </div>
+        
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput #firstNames formControlName="firstNames" placeholder="Recherche par prénoms...">
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Statut" formControlName="status">
+                            <mat-option *ngFor="let status of statusList" [value]="status.code">
+                                {{status.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Sexe" formControlName="sex">
+                            <mat-option *ngFor="let sex of sexList" [value]="sex.code">
+                                {{sex.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Niveau" formControlName="level">
+                            <mat-option *ngFor="let level of levels" [value]="level.id">
+                                {{level.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+        
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <autocomplete placeholder="Classe" [values]="classes" 
+                        idField="id" valueField="name" formControlName="currentClass">
+                    </autocomplete>
+                </div>
+        
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <autocomplete placeholder="Nationalité" [values]="countries" 
+                        idField="name" valueField="name" formControlName="nationality">
+                    </autocomplete>
+                </div>
+        
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <autocomplete placeholder="Pays de naissance" [values]="countries" 
+                        idField="name" valueField="name" formControlName="birthCountry">
+                    </autocomplete>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <autocomplete placeholder="Parent" [values]="parents" 
+                        idField="id" valueField="fullName" formControlName="parent">
+                    </autocomplete>
+                </div>
+        
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput #birthDate formControlName="birthDate" placeholder="Date de naissance">
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput #telephone formControlName="telephone" placeholder="Recherche par téléphone...">
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Cantine" formControlName="canteen">
+                            <mat-option *ngFor="let canteen of canteenList" [value]="canteen.code">
+                                {{canteen.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Réduction" formControlName="discount">
+                            <mat-option *ngFor="let discount of discountList" [value]="discount.code">
+                                {{discount.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Double nationalité" formControlName="binational">
+                            <mat-option *ngFor="let binational of binationalList" [value]="binational.code">
+                                {{binational.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Statut national" formControlName="national">
+                            <mat-option *ngFor="let national of nationalList" [value]="national.code">
+                                {{national.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="UE" formControlName="UEmember">
+                            <mat-option *ngFor="let UEmember of UEmemberList" [value]="UEmember.code">
+                                {{UEmember.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Ancienneté" formControlName="duration">
+                            <mat-option *ngFor="let duration of durationList" [value]="duration.code">
+                                {{duration.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+            
+            <ngx-datatable
+                class="material mx-2 mb-2"
+                [columnMode]="'force'"
+                [headerHeight]="50"
+                [footerHeight]="50"
+                [rowHeight]="'auto'"
+                [rows]="pageRows"
+                [count]="total"
+                [offset]="pageOffset"
+                [limit]="pageSize"
+                [externalPaging]="true"
+                (page)="onChangePage($event)"
+                [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}"
+                [loadingIndicator]="loadingIndicator">
+
+                <ngx-datatable-column name="Matricule">
+                    <ng-template let-row="row" ngx-datatable-cell-template>{{row.matricule}}</ng-template>
+                </ngx-datatable-column>
+                
+                <ngx-datatable-column name="Sexe">
+                    <ng-template let-row="row" ngx-datatable-cell-template>{{toStudentSexName(row.sex)}}</ng-template>
+                </ngx-datatable-column>
+                
+                <ngx-datatable-column name="Nom">
+                    <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+                </ngx-datatable-column>
+        
+                <ngx-datatable-column name="Prénoms">
+                    <ng-template let-row="row" ngx-datatable-cell-template>{{row.firstNames}}</ng-template>
+                </ngx-datatable-column>
+                
+                <ngx-datatable-column name="Date de naissance"
+                [width]="200">
+                    <ng-template let-row="row" ngx-datatable-cell-template>{{row.birthDate}}</ng-template>
+                </ngx-datatable-column>
+                
+                <ngx-datatable-column name="Nationalité">
+                    <ng-template let-row="row" ngx-datatable-cell-template>{{row.nationality}}</ng-template>
+                </ngx-datatable-column>
+        
+                <ngx-datatable-column name="Classe actuelle"
+                [width]="200">
+                    <ng-template let-row="row" ngx-datatable-cell-template>{{row.actualClassName}}</ng-template>
+                </ngx-datatable-column>
+        
+                <ngx-datatable-column name="Action">
+                    <ng-template let-row="row" ngx-datatable-cell-template>
+                        <a (click)="open(row)" class="orange-color">Ouvrir</a>
+                    </ng-template>
+                </ngx-datatable-column>
+            </ngx-datatable>
+        </form>
+    </mat-card>
+</ng-container>

@@ -1,0 +1,42 @@
+<html>
+    <head>
+        <title>Login</title>
+		<link rel="stylesheet" type="textuelle/css" href="login.css">
+    </head>
+
+    <body bgcolor = "#FFFFFF">
+        <div align = "center">
+            <div style = "width:300px; border: solid 1px #333333; " align = "left">
+                <div style = "background-color:#333333; color:#FFFFFF; padding:3px;">
+                    <b>Login</b>
+                </div>
+                <div style = "margin:30px">
+                    <form action = "login.php" method = "post">
+						<table>
+							<tr>
+								<td>
+									<label>E-mail :</label>
+								</td>
+								<td>
+									<input type = "textuelle" name = "email" class = "box"/>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<label>Password :</label>
+								</td>
+								<td>
+									<input type = "password" name = "password" class = "box"/>
+								</td>
+							</tr>						
+						</table>
+                        <input type = "submit" value = " Enter "/><br />
+                    </form>
+					<a href='../register/register.html'>Register</a>
+                    <div style = "font-size:11px; color:#cc0000; margin-top:10px"><?php echo $error; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

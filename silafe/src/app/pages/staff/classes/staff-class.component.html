@@ -1,0 +1,88 @@
+<app-content-header 
+    [customIcon]="'icon-open-book'" 
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-3 content-toolbar">
+        <div fxLayout="row"></div>
+        <div fxLayout="row">
+            <button mat-button type="submit">
+                <mat-icon>save</mat-icon> Enregistrer
+            </button>
+        </div>
+    </mat-toolbar>
+
+    <mat-card class="m-3 p-2">
+        <mat-card-content>
+            <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput placeholder="Nom *" formControlName="name" autofocus="true">
+                        <mat-error *ngIf="form.controls.name.errors?.required">Le nom est requis</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('maxlength')">Le nom doit avoir un maximum de 255 caractères</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div *ngIf="!isCreation" fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-slide-toggle formControlName="status" class="my-3" labelPosition="before">
+                        {{form.controls.status.value ? 'Actif' : 'Inactif'}}
+                    </mat-slide-toggle>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Niveau *" formControlName="level">
+                            <mat-option *ngFor="let level of levelList" [value]="level.id">
+                                {{level.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="form.controls.level.errors?.required">Le niveau est requis</mat-error>
+                    </mat-form-field>
+                </div>
+            
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Année scolaire *" formControlName="academicYear">
+                            <mat-option *ngFor="let academicYear of academicYearList" [value]="academicYear.id">
+                                {{academicYear.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="form.controls.academicYear.errors?.required">L'année scolaire est requise</mat-error>
+                    </mat-form-field>
+                </div>
+            
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput placeholder="Capacité *" formControlName="capacity" autofocus="true">
+                        <mat-error *ngIf="form.controls.capacity.errors?.required">La capacité est requise</mat-error>
+                        <mat-error *ngIf="form.controls.capacity.hasError('pattern')">La capacité n'a pas le bon format</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Professeur" formControlName="teacher">
+                            <mat-option *ngFor="let teacher of teacherList" [value]="teacher.id">
+                                {{teacher.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" class="px-2" fxFlex.gt-xs="50">
+                    <mat-form-field class="w-100">
+                        <textarea  matInput placeholder="Description" formControlName="description"
+                            matTextareaAutosize 
+                            matAutosizeMinRows="1"
+                            matAutosizeMaxRows="5">
+                        </textarea>
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</form>

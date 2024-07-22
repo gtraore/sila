@@ -1,0 +1,152 @@
+<app-content-header 
+    [customIcon]="'icon-books'"
+    [title]="title"
+    [desc]="path"
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>
+
+<mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-2 content-toolbar">
+    <div *ngIf="!isRootFolder && !consultationMode" fxLayout="row">
+        <button mat-button (click)="newFolder()">
+            <mat-icon>add</mat-icon> Nouveau dossier
+        </button>
+        <button mat-button (click)="newFile()">
+            <mat-icon>add</mat-icon> Nouveau fichier
+        </button>
+    </div>
+</mat-toolbar>
+
+<form [formGroup]="searchForm" fxLayout="column" class="px-2 pt-2">
+    <div fxLayout="row wrap">
+
+        <div fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #name formControlName="name" placeholder="Recherche par nom...">
+            </mat-form-field>
+        </div>
+    </div>
+ 
+    <div fxLayout="row wrap"> 
+        <button mat-button (click)="navigateRootFolders()">
+            <mat-icon>home</mat-icon> RACINE
+        </button>    
+        <button *ngIf="!isRootFolder" mat-button (click)="navigateParentFolders()">
+            <mat-icon>keyboard_return</mat-icon> PRÉCÉDENT
+        </button> 
+    </div> 
+    <div *ngIf="!isRootFolder" fxLayout="row wrap"> 
+        <div *ngFor="let folder of folders" fxFlex="100" fxFlex.gt-md="100" fxFlex.md="100" fxFlex.sm="100" class="p-2"> 
+            <mat-card *ngIf="!consultationMode" fxLayout="row" class="p-0 file-content">  
+                <div fxFlex="10" fxLayout="column" fxLayoutAlign="center center">
+                    <button mat-button (click)="navigateFolder(folder)">
+                        <img src="assets/img/default-folder.png" height="20px" class="transition" [class.blocked]="folder.isDeleted"> 
+                    </button> 
+                </div>       
+                <div fxFlex="90" [class.blocked]="folder.isDeleted" class="file-details"> 
+                    <div fxLayout="row" fxLayoutAlign="space-between center">
+                        <h4 *ngIf="!folder.isDeleted" class="file-name px-2">{{folder.name}}</h4> 
+                        <h4 *ngIf="folder.isDeleted" class="file-name px-2">folder blocked</h4>
+                        <button mat-icon-button class="menu-button" [matMenuTriggerFor]="menu" #menuTrigger="matMenuTrigger">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>                  
+                    <mat-menu #menu="matMenu" xPosition="before" overlapTrigger="true">
+                        <span (mouseleave)="menuTrigger.closeMenu()">
+                            <button mat-menu-item (click)="navigateFolder(folder)">
+                                <mat-icon>open_in_full</mat-icon>
+                                <span>Ouvrir</span>
+                            </button>
+                            <button mat-menu-item (click)="openFolder(folder)">
+                                <mat-icon>info</mat-icon>
+                                <span>Propriétés</span>
+                            </button>
+                            <button mat-menu-item (click)="deleteFolder(folder);">
+                                <mat-icon>delete</mat-icon>
+                                <span>Supprimer</span>
+                            </button>
+                        </span>
+                    </mat-menu>                  
+                </div>
+            </mat-card>
+            <mat-card *ngIf="consultationMode" fxLayout="row" class="p-0 file-content">  
+                <div fxFlex="10" fxLayout="column" fxLayoutAlign="center center">
+                    <button mat-button (click)="navigateFolder(folder)">
+                        <img src="assets/img/default-folder.png" height="20px" class="transition" [class.blocked]="folder.isDeleted"> 
+                    </button> 
+                </div>       
+                <div fxFlex="90" [class.blocked]="folder.isDeleted" class="file-details"> 
+                    <div fxLayout="row" fxLayoutAlign="space-between center">
+                        <h4 *ngIf="!folder.isDeleted" class="file-name px-2">{{folder.name}}</h4> 
+                        <h4 *ngIf="folder.isDeleted" class="file-name px-2">folder blocked</h4>
+                    </div>                  
+                </div>
+            </mat-card>        
+        </div>
+        <div *ngFor="let file of files" fxFlex="100" fxFlex.gt-md="100" fxFlex.md="100" fxFlex.sm="100" class="p-2"> 
+            <mat-card *ngIf="!consultationMode" fxLayout="row" class="p-0 file-content">  
+                <div fxFlex="10" fxLayout="column" fxLayoutAlign="center center">
+                    <button mat-button (click)="downloadFile(file)">
+                        <img src="assets/img/default-file.png" height="20px" class="transition" [class.blocked]="file.isDeleted"> 
+                    </button> 
+                </div>       
+                <div fxFlex="90" [class.blocked]="file.isDeleted" class="file-details"> 
+                    <div fxLayout="row" fxLayoutAlign="space-between center">
+                        <h4 *ngIf="!file.isDeleted" class="file-name px-2">{{file.name}}</h4> 
+                        <h4 *ngIf="file.isDeleted" class="file-name px-2">File blocked</h4>
+                        <button mat-icon-button class="menu-button" [matMenuTriggerFor]="menu" #menuTrigger="matMenuTrigger">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    </div>                  
+                    <mat-menu #menu="matMenu" xPosition="before" overlapTrigger="true">
+                        <span (mouseleave)="menuTrigger.closeMenu()">
+                            <button mat-menu-item (click)="downloadFile(file)">
+                                <mat-icon>file_download</mat-icon>
+                                <span>Télécharger</span>
+                            </button>
+                            <button mat-menu-item (click)="openFile(file)">
+                                <mat-icon>info</mat-icon>
+                                <span>Propriétés</span>
+                            </button>
+                            <button mat-menu-item (click)="deleteFile(file);">
+                                <mat-icon>delete</mat-icon>
+                                <span>Supprimer</span>
+                            </button>
+                        </span>
+                    </mat-menu>                  
+                </div>
+            </mat-card>  
+            <mat-card *ngIf="consultationMode" fxLayout="row" class="p-0 file-content">  
+                <div fxFlex="10" fxLayout="column" fxLayoutAlign="center center">
+                    <button mat-button (click)="downloadFile(file)">
+                        <img src="assets/img/default-file.png" height="20px" class="transition" [class.blocked]="file.isDeleted"> 
+                    </button> 
+                </div>       
+                <div fxFlex="90" [class.blocked]="file.isDeleted" class="file-details"> 
+                    <div fxLayout="row" fxLayoutAlign="space-between center">
+                        <h4 *ngIf="!file.isDeleted" class="file-name px-2">{{file.name}}</h4> 
+                        <h4 *ngIf="file.isDeleted" class="file-name px-2">File blocked</h4>
+                    </div>                 
+                </div>
+            </mat-card>        
+        </div>
+    </div>
+
+    <div *ngIf="isRootFolder" fxLayout="row wrap">
+        <div *ngFor="let folder of folders" fxFlex="100" fxFlex.gt-md="100" fxFlex.md="100" fxFlex.sm="100" class="p-2"> 
+            <mat-card fxLayout="row" class="p-0 file-content">  
+                <div fxFlex="10" fxLayout="column" fxLayoutAlign="center center">
+                    <button mat-button (click)="navigateFolder(folder)">
+                        <img src="assets/img/default-folder.png" height="20px" class="transition" [class.blocked]="folder.isDeleted"> 
+                    </button> 
+                </div>       
+                <div fxFlex="90" [class.blocked]="folder.isDeleted" class="file-details"> 
+                    <div fxLayout="row" fxLayoutAlign="space-between center">
+                        <h4 *ngIf="!folder.isDeleted" class="file-name px-2">{{folder.name}}</h4> 
+                        <h4 *ngIf="folder.isDeleted" class="file-name px-2">folder blocked</h4>
+                    </div>                  
+                </div>
+            </mat-card>        
+        </div>
+    </div>
+</form>

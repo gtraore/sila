@@ -1,0 +1,11 @@
+<div class="content-header bg-primary" [class.bg-image]="hasBgImage" [ngClass]="class">
+    <app-breadcrumb [hidden]="hideBreadcrumb"></app-breadcrumb>
+    <div [fxLayout]="layout" fxLayoutAlign="center">
+        <div class="icon_container">
+        	<mat-icon *ngIf="icon" class="mat-icon-xlg">{{icon}}</mat-icon>
+        	<span *ngIf="customIcon" [class]="customIcon">{{icon}}</span>
+        </div>
+    	<h1 *ngIf="title">{{title}}</h1>
+    </div>
+    <h4 *ngIf="desc" class="p-2">{{desc}}</h4>
+</div>

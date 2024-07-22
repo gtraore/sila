@@ -1,0 +1,64 @@
+<app-content-header 
+    [customIcon]="'icon-open-book'" 
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-3 content-toolbar">
+        <div fxLayout="row">
+            <button *ngIf="canStart" mat-button  type="button" (click)="start()">
+                <mat-icon>play_arrow</mat-icon> Démarer
+            </button>
+            <button *ngIf="canEnd" mat-button  type="button" (click)="end()">
+                <mat-icon>stop</mat-icon> Fermer
+            </button>
+        </div>
+        <div fxLayout="row">
+            <button mat-button type="submit">
+                <mat-icon>save</mat-icon> Enregistrer
+            </button>
+        </div>
+    </mat-toolbar>
+
+    <mat-card class="m-3 p-2">
+        <mat-card-content>
+            <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput placeholder="Nom *" formControlName="name" autofocus="true">
+                        <mat-error *ngIf="form.controls.name.errors?.required">Le nom est requis</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+                        <mat-error *ngIf="form.controls.name.hasError('minlength')">Le nom doit avoir un maximum de 255 caractères</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div *ngIf="!isCreation" fxFlex="100" fxFlex.gt-xs="50" class="px-2" style="padding: 15px">
+                    Statut : {{academiYearStatus}}
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">calendar_today</mat-icon>
+                        <input matInput [matDatepicker]="startDate" formControlName="startDate" placeholder="Date de début *" >
+                        <mat-datepicker-toggle matSuffix [for]="startDate"></mat-datepicker-toggle>
+                        <mat-datepicker #startDate disabled="false"></mat-datepicker>
+                        <mat-error *ngIf="form.controls.startDate.errors?.required">La date de début est requise</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">calendar_today</mat-icon>
+                        <input matInput [matDatepicker]="endDate" formControlName="endDate" placeholder="Date de fin *" >
+                        <mat-datepicker-toggle matSuffix [for]="endDate"></mat-datepicker-toggle>
+                        <mat-datepicker #endDate disabled="false"></mat-datepicker>
+                        <mat-error *ngIf="form.controls.endDate.errors?.required">La date de fin est requise</mat-error>
+                        <mat-error *ngIf="form.controls.endDate.hasError('mustGreaterThan')">La date de fin doit être ultérieure à la date du début</mat-error>
+                    </mat-form-field>                
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</form>

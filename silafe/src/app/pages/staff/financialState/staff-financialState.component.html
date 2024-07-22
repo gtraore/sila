@@ -1,0 +1,218 @@
+<app-content-header 
+    [customIcon]="'icon-test'"
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-2 content-toolbar">
+    <div *ngIf="selectedAcademicYear" fxLayout="row">
+        <button mat-button (click)="onClickExportButton()">
+            <mat-icon>import_export</mat-icon> Exporter
+        </button>
+    </div>
+</mat-toolbar>
+
+<form [formGroup]="form">
+    <mat-card class="m-3 p-2">
+        <mat-card-content>
+            <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">                
+                <div fxFlex="100" fxFlex.gt-xs="33" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Année scolaire" formControlName="academicYear" (selectionChange)="onAcademicYearSelected()">
+                            <mat-option *ngFor="let academicYear of academicYears" [value]="academicYear.id">
+                                {{academicYear.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div *ngIf="selectedAcademicYear" fxFlex="100" fxFlex.gt-xs="33" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Groupement" formControlName="stateGroup" (selectionChange)="onStateGroupSelected()">
+                            <mat-option *ngFor="let stateGroup of stateGroups" [value]="stateGroup.code">
+                                {{stateGroup.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div *ngIf="selectedAcademicYear" fxFlex="100" fxFlex.gt-xs="33" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Orientation" formControlName="orientation" (selectionChange)="onOrientationSelected()">
+                            <mat-option *ngFor="let orientation of orientations" [value]="orientation.code">
+                                {{orientation.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</form>
+
+<div *ngIf="selectedAcademicYear" fxLayout="column" fxLayout.gt-sm="row wrap" class="p-2">
+    <div fxFlex="100" class="p-2">
+        <mat-card>
+            <mat-card-header fxLayoutAlign="center center">                
+                <mat-card-subtitle><h2>Année scolaire {{ selectedAcademicYear.name }}</h2></mat-card-subtitle>
+            </mat-card-header>
+            <div *ngIf="verticalOrientation" class="w-100 h-300p" style="overflow: auto">
+                <ngx-charts-bar-vertical-2d
+                    [scheme]="colorScheme"
+                    [results]="chartData"
+                    [gradient]="gradient"
+                    [xAxis]="showXAxis"
+                    [yAxis]="showYAxis"
+                    [legend]="showLegend"
+                    [showXAxisLabel]="showXAxisLabel"
+                    [showYAxisLabel]="showYAxisLabel"
+                    [xAxisLabel]="xAxisLabel"
+                    [yAxisLabel]="yAxisLabel"
+                    [legendTitle]="legendTitle"
+                    [barPadding]="2"
+                    (select)="onSelect($event)">
+                </ngx-charts-bar-vertical-2d>        
+            </div>
+            <div *ngIf="horizontalOrientation" class="w-100 h-300p" style="overflow: auto">
+                <ngx-charts-bar-horizontal-2d
+                    [scheme]="colorScheme"
+                    [results]="chartData"
+                    [gradient]="gradient"
+                    [xAxis]="showXAxis"
+                    [yAxis]="showYAxis"
+                    [legend]="showLegend"
+                    [showXAxisLabel]="showXAxisLabel"
+                    [showYAxisLabel]="showYAxisLabel"
+                    [xAxisLabel]="yAxisLabel"
+                    [yAxisLabel]="xAxisLabel"
+                    [legendTitle]="legendTitle"
+                    [barPadding]="2"
+                    (select)="onSelect($event)">
+                </ngx-charts-bar-horizontal-2d>        
+            </div>
+        </mat-card>
+    </div>
+</div>
+
+<div [hidden]="!showFilterForm">
+    <form [formGroup]="filterForm" fxLayout="column" class="px-2 pt-2">
+        <div fxLayout="row wrap">
+            <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                <autocomplete placeholder="Section" [values]="sections" 
+                    idField="id" valueField="name" formControlName="section">
+                </autocomplete>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                <autocomplete placeholder="Niveau" [values]="levels" 
+                    idField="id" valueField="name" formControlName="level">
+                </autocomplete>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                <autocomplete placeholder="Classe" [values]="classes" 
+                    idField="id" valueField="name" formControlName="selectedClass">
+                </autocomplete>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput #matricule formControlName="matricule" placeholder="Recherche par matricule...">
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput #name formControlName="name" placeholder="Recherche par nom...">
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                <mat-form-field class="w-100">
+                    <input matInput #firstNames formControlName="firstNames" placeholder="Recherche par prénoms...">
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                <mat-form-field class="w-100">
+                    <mat-select placeholder="Frais" formControlName="cost" (selectionChange)="onCostSelected()">
+                        <mat-option *ngFor="let cost of costs" [value]="cost.id">
+                            {{cost.fullName}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                <mat-form-field class="w-100">
+                    <mat-select placeholder="État" formControlName="state" (selectionChange)="onStateSelected()">
+                        <mat-option *ngFor="let state of states" [value]="state.code">
+                            {{state.name}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div fxFlex="100" fxFlex.gt-xs="33.3" class="px-2">
+                <mat-form-field class="w-100">
+                    <mat-select placeholder="Période" formControlName="frequency">
+                        <mat-option *ngFor="let frequency of frequencyList" [value]="frequency.code">
+                            {{frequency.name}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+    </form>
+</div>
+    
+<div *ngIf="selectedAcademicYear">
+    <ngx-datatable
+        class="material mx-3"
+        [columnMode]="'force'"
+        [headerHeight]="50"
+        [footerHeight]="50"
+        [rowHeight]="'auto'"
+        [rows]="financialStates"
+        [limit]="10"
+        [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}"
+        [loadingIndicator]="loadingIndicator">
+<!-- 
+        <ngx-datatable-column name="Section">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.sectionName}}</ng-template>
+        </ngx-datatable-column>
+         -->
+         
+        <ngx-datatable-column name="Niveau">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.levelName}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Matricule">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.matricule}}</ng-template>
+        </ngx-datatable-column>
+        
+        <ngx-datatable-column name="Nom">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+        </ngx-datatable-column>
+        
+        <ngx-datatable-column name="Prénoms">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.firstNames}}</ng-template>
+        </ngx-datatable-column>
+		
+        <ngx-datatable-column name="Frais">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.costName}}</ng-template>
+        </ngx-datatable-column>
+        
+        <ngx-datatable-column name="Reliquat (FCFA)">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.debit| number:'1.0-2':'fr' }}</ng-template>
+        </ngx-datatable-column>
+        
+        <ngx-datatable-column name="Crédit (FCFA)">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.credit| number:'1.0-2':'fr' }}</ng-template>
+        </ngx-datatable-column>
+        
+        <ngx-datatable-column name="Classe">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.className}}</ng-template>
+        </ngx-datatable-column>
+
+    </ngx-datatable>
+</div>

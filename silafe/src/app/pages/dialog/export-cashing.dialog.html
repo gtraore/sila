@@ -1,0 +1,45 @@
+<div mat-dialog-title>{{ title }}</div>
+
+<form [formGroup]="form" class="mat-dialog-body">
+    <mat-dialog-content>
+        <div fxLayout="row">
+            <div fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+
+                <mat-form-field class="w-100">
+
+                      <mat-select placeholder="Encaissements" formControlName="cashingOptions" multiple>
+                        <mat-option #allSelected (click)="toggleAllCashingOptionsSelection()" [value]="0">Tous</mat-option>
+                        <mat-option *ngFor="let filters of cashingOptionsFilters" [value]="filters.key" (click)="tosslePerOneCashingOptions(allSelected.viewValue)">
+                            {{filters.value}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="form.controls.cashingOptions.errors?.required">Veuillez sélectionner au moins un champs</mat-error>
+
+                </mat-form-field>
+
+            </div>
+        </div>
+    </mat-dialog-content>
+
+    <div mat-dialog-actions fxLayout="row" fxLayoutAlign="end" class="px-2">
+        <div class="cancelAction">
+            <button mat-raised-button #cancelButton 
+                (click)="onClose()"
+                (keydown.arrowright)="submitButton.focus()">
+                Annuler
+            </button>
+        </div>
+        <div class="submitAction">
+            <button mat-raised-button #submitButton
+                color="primary" 
+                (keydown.arrowleft)="cancelButton.focus()"
+                (click)="onConfirm()">
+                Ok
+            </button>
+        </div>
+    </div>
+</form>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+    <mat-icon>close</mat-icon>
+</button>

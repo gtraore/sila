@@ -1,0 +1,16 @@
+Inatallation de PHP 7.2
+
+1) Suivre les instruction de l'adresse : 
+https://docs.microsoft.com/en-us/iis/application-frameworks/scenario-build-a-php-website-on-iis/configuring-step-1-install-iis-and-php
+
+2) Copier les fichiers du repertoire PHP Install\ext dans :
+C:\Program Files\PHP\v7.2\ext
+
+
+3) Rajouter les lignes suivantes dans la section [ExtensionList] du fichier php.ini :
+extension=php_pdo_sqlsrv_72_nts_x64.dll
+extension=php_pdo_sqlsrv_72_ts_x64.dll
+extension=php_sqlsrv_72_nts_x64.dll
+extension=php_sqlsrv_72_ts_x64.dll
+
+4) Rajouter l'application suivant la setion "1.4. Add Your PHP Application" du lien précédent

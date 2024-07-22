@@ -1,0 +1,51 @@
+.mat-card {
+    &.custom-card {
+        height: 20em;
+        background-repeat: round;
+        background-position-y: 1em;
+        cursor: pointer;
+
+        &.orientation {
+            background-image: url('../../../assets/img/app/ORIENTATION.jpg');
+        }
+
+        &.bourse {
+            background-image: url('../../../assets/img/app/BOURSE.jpg');
+        }
+
+        &.cursus {
+            background-image: url('../../../assets/img/app/CURSUS.jpg');
+        }
+
+        .mat-card-title {
+            font-size: 1.8em;
+            font-weight: 400;
+        }
+
+        &:hover {
+            -webkit-transform: translateY(-5px) scale(1.02);
+            transform: translateY(-5px) scale(1.02);
+            -webkit-box-shadow: 0px 5px 12px rgba(44, 143, 223, 0.5);
+            box-shadow: 0px 5px 12px rgba(44, 143, 223, 0.5);
+        }
+    }
+}
+
+.staffMenu {
+    .mat-card {
+        &.custom-card {
+            height: auto;
+        }
+        .mat-card-title {
+            margin: 1em 0 0;
+            span {
+                width: 3.25em;
+                height: 3.25em;
+            }
+        }
+        .mat-card-content {
+            font-size: 2em;
+            font-weight: 400;
+        }
+    }
+}

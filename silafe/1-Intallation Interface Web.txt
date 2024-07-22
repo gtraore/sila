@@ -1,0 +1,48 @@
+Inatallation de l'interface Web
+
+Prérecquis : NodeJS
+
+1) Choisir un répertoire pour le développement puis lancer la commande suivante :
+
+ng new Gupol --routing=true --inlineTemplate=true --inlineStyle=true --style=scss
+
+2) Installer les dépendances avec les commandes suivantes :
+
+npm install @angular/flex-layout
+npm install @angular/material
+npm install @angular/cdk
+npm install ngx-perfect-scrollbar
+
+npm install @agm/core
+npm install @ngu/carousel
+npm install @nicky-lenaers/ngx-scroll-to
+npm install angular-calendar
+npm install @swimlane/ngx-charts
+npm install ng2-dragula
+npm install ngx-quill
+npm install date-fns
+npm install @swimlane/ngx-datatable
+npm install angular-in-memory-web-api
+npm install ngx-pagination
+npm install rxjs-compat
+
+npm install ts-xlsx
+npm install @types/node
+npm install @types/xlsx
+npm install ng2-dragula
+
+3) Tester le projet en le lançant avec les commandes suivantes :
+
+cd Gupol
+ng serve --open
+
+4) Ajuster les données de connexion du fichier \src\app\services\ministry.service.ts
+
+5) Ajuster les données de connexion du fichier \src\app\services\student.service.ts
+
+6) Remplacer les fichiers et dossiers du répertoire Gupol créé avec ceux du répertoire Git juste (\src)
+
+7) Tester le projet en le lançant avec les commandes suivantes :
+
+cd Gupol
+ng serve --open

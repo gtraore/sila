@@ -1,0 +1,38 @@
+<div mat-dialog-title>Documents à imprimer</div>
+
+<div fxLayout="row" fxLayoutAlign="center" class="mat-dialog-body">
+    <div>
+        <div fxLayout="row" fxLayoutAlign="space-between center">
+            <mat-select placeholder="Type document" class="w-100" [(ngModel)]="PdfType">
+                <mat-option value="radiation">Radiation</mat-option>
+                <mat-option value="certificatScolarite">Certificat Scolarité</mat-option>
+                <mat-option value="inscription">Inscription</mat-option>
+                <mat-option value="reinscription">Réinscription</mat-option>
+                <mat-option value="ficheMedical">Fiche Médicale</mat-option>
+                <mat-option value="autorisationPaiement">Autorisation Paiement</mat-option>
+                <mat-option value="facture">Facture</mat-option>
+                <mat-option value="recuPaiement">Reçu Paiement</mat-option>
+            </mat-select>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="space-between center">
+            <div mat-dialog-actions fxLayout="row" fxLayoutAlign="end" class="px-2">
+                <div class="cancelAction">
+                    <button mat-raised-button #cancelButton 
+                        (click)="onClose()"
+                        (keydown.arrowright)="submitButton.focus()">
+                        Fermer
+                    </button>
+                </div>
+                <div class="submitAction">
+                    <button mat-raised-button #submitButton
+                        color="primary" 
+                        (click)="PrintDoc()"
+                        (keydown.arrowleft)="cancelButton.focus()"
+                        [mat-dialog-close]="true">
+                        Créer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,8 @@
+<app-content-header 
+    [customIcon]="'icon-account'"
+    [title]="title"
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>
+
+<app-users [users]="users" [loading]="loading" (onSelectedTabChange)="loadData($event)"></app-users>

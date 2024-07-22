@@ -1,0 +1,12 @@
+<app-content-header 
+    [customIcon]="'icon-account'"
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<app-profile 
+    [model]="model" 
+    (onSubmitForm)="onSubmit($event)"
+    (onChangePassword)="changePassword($event)">
+</app-profile>

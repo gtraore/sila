@@ -1,0 +1,484 @@
+<app-content-header 
+    [customIcon]="'icon-student'" 
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-3 content-toolbar">
+        <div fxLayout="row">
+            <button mat-button type="button" (click)="ajouterParent()" *ngIf="!isCreation">
+                <mat-icon>edit</mat-icon> Ajouter parent existant
+            </button>
+            <button mat-button type="button" (click)="ajouterNouveauParent()" *ngIf="!isCreation">
+                <mat-icon>edit</mat-icon> Ajouter nouveau parent
+            </button>
+<!--             <button mat-button type="button" (click)="ajouterScolarite()" *ngIf="!isCreation">
+                <mat-icon>edit</mat-icon> Ajouter scolarité
+            </button> -->
+            <button mat-button type="button" (click)="OpenDialog()" *ngIf="!isCreation">
+                <mat-icon>description</mat-icon>Documents
+            </button>
+            <!-- <button mat-button type="button" (click)="OpenDialogFacture()" *ngIf="!isCreation">
+                <mat-icon>description</mat-icon>Factures
+            </button> -->
+        </div>
+        <div fxLayout="row">
+            <button *ngIf="canInscribe" mat-button  type="button" (click)="readyForInscription()">
+                <mat-icon>edit</mat-icon> Prêt pour inscription
+            </button>
+            <button *ngIf="canDisable" mat-button  type="button" (click)="disable()">
+                <mat-icon>person_add_disabled</mat-icon> Désinscrie
+            </button>
+            <button mat-button type="submit">
+                <mat-icon>save</mat-icon> Enregistrer
+            </button>
+        </div>
+    </mat-toolbar>
+
+    <div fxLayout="column" fxLayoutAlign="center center" class="p-3">
+        <div *ngIf="hasPhoto"> 
+            <img src="{{_model.photoPath}}" alt="user-image"  height="150px">
+        </div>
+    </div>
+
+    <div fxLayout="column" class="m-3">
+        <mat-accordion>
+            <mat-expansion-panel [expanded]="step === 0" (opened)="setStep(0)" hideToggle="true">
+                <mat-expansion-panel-header class="px-3">
+                    <mat-panel-title>Informations</mat-panel-title>
+                    <mat-icon>person</mat-icon>
+                </mat-expansion-panel-header>
+                
+                <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2" *ngIf="!isCreation">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Matricule" formControlName="matricule" autofocus="true" disabled="true">
+                        </mat-form-field>
+                    </div>
+<!-- 
+                    <div *ngIf="!isCreation" fxFlex="100" fxFlex.gt-xs="50" class="px-2" style="padding: 15px">
+                        Statut : {{studentStatus}}
+                    </div>
+
+                     -->
+                    <div *ngIf="!isCreation" fxFlex="100" fxFlex.gt-xs="50" class="px-2" style="padding: 15px">
+                        <div class="text-bold">
+                            <span class="orange-color">Statuts : </span>
+                            <span>{{studentStatus}}</span>
+                        </div>
+                    </div>
+    
+                    <div fxFlex="100" fxFlex.sm="50" fxFlex.gt-sm="33.3" class="px-2">
+                        <div class="mat-radio-group-container" >
+                            <mat-radio-group formControlName="sex" class="w-100">
+                                <label>Sexe</label>
+                                <mat-radio-button value="masculin">Masculin</mat-radio-button>
+                                <mat-radio-button value="feminin">Féminin</mat-radio-button>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                        
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Nom *" formControlName="name" autofocus="true">
+                            <mat-error *ngIf="form.controls.name.errors?.required">Le nom est requis</mat-error>
+                            <mat-error *ngIf="form.controls.name.hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+                            <mat-error *ngIf="form.controls.name.hasError('maxlength')">Le nom doit avoir un maximum de 255 caractères</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Prénoms *" formControlName="firstNames" autofocus="true">
+                            <mat-error *ngIf="form.controls.firstNames.errors?.required">Les prénoms sont requis</mat-error>
+                            <mat-error *ngIf="form.controls.firstNames.hasError('minlength')">Les prénoms doivent avoir un minimum de 2 caractères</mat-error>
+                            <mat-error *ngIf="form.controls.firstNames.hasError('maxlength')">Les prénoms doivent avoir un maximum de 255 caractères</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">calendar_today</mat-icon>
+                            <input matInput [matDatepicker]="birthDate" formControlName="birthDate" placeholder="Date de naissance *" >
+                            <mat-datepicker-toggle matSuffix [for]="birthDate"></mat-datepicker-toggle>
+                            <mat-datepicker #birthDate disabled="false"></mat-datepicker>
+                            <mat-error *ngIf="form.controls.birthDate.errors?.required">La date de naissance est requise</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <autocomplete placeholder="Pays de naissance *" [values]="countriesList" 
+                            idField="name" valueField="name" formControlName="birthCountry" [required]="true">
+                        </autocomplete>
+                    </div>
+                    
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Lieu de naissance *" formControlName="birthPlace" autofocus="true">
+                            <mat-error *ngIf="form.controls.birthPlace.errors?.required">Le lieu de naissance est requis</mat-error>
+                            <mat-error *ngIf="form.controls.birthPlace.hasError('minlength')">Le lieu de naissance doit avoir un minimum de 2 caractères</mat-error>
+                            <mat-error *ngIf="form.controls.birthPlace.hasError('maxlength')">Le lieu de naissance doit avoir un maximum de 255 caractères</mat-error>
+                        </mat-form-field>
+                    </div>
+                    
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <autocomplete placeholder="Nationalité *" [values]="countriesList" 
+                            idField="name" valueField="name" formControlName="nationality" [required]="true">
+                        </autocomplete>
+                    </div>
+    
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <autocomplete placeholder="Seconde nationalité" [values]="countriesList" 
+                            idField="name" valueField="name" formControlName="secondNationality" [required]="false">
+                        </autocomplete>
+                    </div>
+    
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <autocomplete placeholder="Niveau *" [values]="levelList" required="true"
+                            idField="id" valueField="name" formControlName="levelId">
+                        </autocomplete>
+                    </div>
+
+                    <div *ngIf="isAdminOrFinancial" fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Réduction *" formControlName="grantDiscount" autofocus="true">
+                            <mat-error *ngIf="form.controls.grantDiscount.errors?.required">La réduction est requise</mat-error>
+                            <mat-error *ngIf="form.controls.grantDiscount.hasError('pattern')">La réduction n'a pas le bon format</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Nom complet du contact d'urgence" formControlName="contactName" autofocus="true">
+                         </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Numéro de téléphone du contact d'urgence" formControlName="contactTel" autofocus="true">
+                            <mat-error *ngIf="form.controls.contactTel.hasError('pattern')">Le numéro de téléphone du contact d'urgence n'a pas le bon format</mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            
+                <div *ngIf="!isCreation" fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-slide-toggle formControlName="levelRestart" class="my-3" labelPosition="before">
+                        Reprise de niveau
+                    </mat-slide-toggle>
+                </div>
+            
+                <mat-action-row class="mx-3 px-0" *ngIf="!isCreation">
+                    <button mat-raised-button type="button" color="primary" (click)="nextStep()">Suivant</button>
+                </mat-action-row>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="true" *ngIf="!isCreation">
+                <mat-expansion-panel-header class="px-3">
+                    <mat-panel-title>Parents</mat-panel-title>
+                    <mat-icon>person</mat-icon>
+                </mat-expansion-panel-header>
+                
+                <ngx-datatable
+                    #table
+                    class="material mx-3"
+                    [limit]="10"
+                    [columnMode]="'force'"
+                    [headerHeight]="50"
+                    [footerHeight]="50"
+                    [rowHeight]="'auto'"
+                    [rows]="parentsList"
+                    [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}">
+                    
+                    <ngx-datatable-column name="Nom">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Prénoms">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.firstNames}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Profession">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.occupation}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Numéro">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.mobilePhone}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Relation">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{toRelationTypeName(row.type)}}</ng-template>
+                    </ngx-datatable-column>
+  
+                    <ngx-datatable-column name="Action" [sortable]="false">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <a (click)="openParent(row)" class="orange-color">Ouvrir</a>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+                
+                <mat-action-row class="mx-3 px-0">
+                    <button mat-raised-button type="button" color="primary" (click)="nextStep()">Suivant</button>
+                </mat-action-row>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel [expanded]="step === 2" (opened)="setStep(2)" hideToggle="true" *ngIf="!isCreation">
+                <mat-expansion-panel-header class="px-3">
+                    <mat-panel-title>Fratrie</mat-panel-title>
+                    <mat-icon>person</mat-icon>
+                </mat-expansion-panel-header>
+                
+                <ngx-datatable
+                    #table
+                    class="material mx-3"
+                    [limit]="10"
+                    [columnMode]="'force'"
+                    [headerHeight]="50"
+                    [footerHeight]="50"
+                    [rowHeight]="'auto'"
+                    [rows]="siblingsList"
+                    [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}">
+                    
+                    <ngx-datatable-column name="Matricule">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.matricule}}</ng-template>
+                    </ngx-datatable-column>
+                    
+                    <ngx-datatable-column name="Nom">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Prénoms">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.firstNames}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Classe">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.actualClassName}}</ng-template>
+                    </ngx-datatable-column>
+  
+                    <ngx-datatable-column name="Action" [sortable]="false">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <a (click)="openStudent(row)" class="orange-color">Ouvrir</a>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+                
+                <mat-action-row class="mx-3 px-0">
+                    <button mat-raised-button type="button" color="primary" (click)="nextStep()">Suivant</button>
+                </mat-action-row>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel [expanded]="step === 3" (opened)="setStep(3)" hideToggle="true" *ngIf="!isCreation">
+                <mat-expansion-panel-header class="px-3">
+                    <mat-panel-title>Classes fréquentés</mat-panel-title>
+                    <mat-icon>school</mat-icon>
+                </mat-expansion-panel-header>
+                
+                <ngx-datatable
+                    #table
+                    class="material mx-3"
+                    [limit]="10"
+                    [columnMode]="'force'"
+                    [headerHeight]="50"
+                    [footerHeight]="50"
+                    [rowHeight]="'auto'"
+                    [rows]="scolarHistory"
+                    [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}">
+                    
+                    <ngx-datatable-column name="Établissement">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.schoolName}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Section">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.section}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Niveau">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.level}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Année de  début">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.startYear}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Année de  fin">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.endYear}}</ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+                
+                <mat-action-row class="mx-3 px-0">
+                    <button mat-raised-button type="button" color="primary" (click)="nextStep()">Suivant</button>
+                </mat-action-row>
+            </mat-expansion-panel>
+            
+            <mat-expansion-panel *ngIf="!isCreation" [expanded]="step === 4" (opened)="setStep(4)" hideToggle="true">
+                <mat-expansion-panel-header class="px-3">
+                    <mat-panel-title>Fiche médicale</mat-panel-title>
+                    <mat-icon>local_hospital</mat-icon>
+                </mat-expansion-panel-header>
+                
+                <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Poids" formControlName="weight" autofocus="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Taille" formControlName="height" autofocus="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Problèmes médicaux dans la famille" formControlName="familyMedicalIssues"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Difficultés dans la première enfance" formControlName="chilhoodDifficulties"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Crises de paludisme" formControlName="malariaCrisis"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Difficultés particulières actuelles" formControlName="actualParticuliarDifficulties"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Traitement médical actuel" formControlName="actualMedicalTreatment"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Médecine traditionnelle" formControlName="traditionnalMedicalTreatment"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Interventions chirurgicales" formControlName="surgicalProcedures"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Maladies antérieures" formControlName="previousIllnesses"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+                    
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Allergies aux médicaments" formControlName="drugAllergies"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Allergies aux aliments" formControlName="foodAllergies"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Autres allergies" formControlName="otherAllergies"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" class="px-2" fxFlex.gt-xs="100">
+                        <mat-form-field class="w-100">
+                            <textarea  matInput placeholder="Vaccinations éffectuées" formControlName="givenVaccinations"
+                                matTextareaAutosize 
+                                matAutosizeMinRows="1"
+                                matAutosizeMaxRows="5">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Nom et prénom du médecin traitant" formControlName="doctorName">
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Adresse professionnelle du médecin traitant" formControlName="doctorAddress">
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Téléphone professionnel/personne du médecin traitant" formControlName="doctorPhone">
+                            <mat-error *ngIf="form.controls.doctorPhone.hasError('pattern')">Le téléphone n'a pas le bon format</mat-error>
+                        </mat-form-field>
+                    </div>
+                    
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Établissement de soins souhaité" formControlName="wantedHealthcareFacility">
+                        </mat-form-field>
+                    </div>
+                </div>
+                <mat-action-row class="mx-3 px-0">
+                    <button mat-raised-button color="primary">Enregistrer</button>
+                </mat-action-row>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>       
+</form>

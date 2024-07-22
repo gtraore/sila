@@ -1,0 +1,83 @@
+<app-content-header 
+    [customIcon]="'icon-open-book'"
+    [title]="title"
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>
+
+<mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-2 content-toolbar">
+    <div fxLayout="row">
+        <button mat-button (click)="newAcademicYear()">
+            <mat-icon>add</mat-icon> Ajouter
+        </button>
+    </div>
+</mat-toolbar>
+
+<form [formGroup]="searchForm" fxLayout="column" class="px-2 pt-2">
+    <div fxLayout="row wrap">
+
+        <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #name formControlName="name" placeholder="Recherche par nom...">
+            </mat-form-field>
+        </div>
+    
+        <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+            <mat-form-field class="w-100">
+                <mat-select placeholder="Statut" formControlName="status">
+                    <mat-option *ngFor="let status of statusList" [value]="status.code">
+                        {{status.name}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #startDate formControlName="startDate" placeholder="Date de début">
+            </mat-form-field>
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+            <mat-form-field class="w-100">
+                <input matInput #endDate formControlName="endDate" placeholder="Date de fin">
+            </mat-form-field>
+        </div>
+    </div>
+    <ngx-datatable
+        class="material mx-2 mb-2"
+        [columnMode]="'force'"
+        [headerHeight]="50"
+        [footerHeight]="50"
+        [rowHeight]="'auto'"
+        [rows]="pageRows"
+        [count]="total"
+        [offset]="pageOffset"
+        [limit]="pageSize"
+        [externalPaging]="true"
+        (page)="onChangePage($event)"
+        [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}"
+        [loadingIndicator]="loadingIndicator">
+        <ngx-datatable-column name="Nom" prop="name">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+        </ngx-datatable-column>
+        
+        <ngx-datatable-column name="Date de début" prop="startDate">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.startDate}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Date de fin" prop="endDate">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.endDate}}</ng-template>
+        </ngx-datatable-column>
+  
+        <ngx-datatable-column name="Statut" prop="status">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{toStatusName(row.status)}}</ng-template>
+        </ngx-datatable-column>
+      
+        <ngx-datatable-column name="Action" [sortable]="false">
+            <ng-template let-row="row" ngx-datatable-cell-template>
+                <a (click)="open(row)" class="orange-color">Ouvrir</a>
+            </ng-template>
+        </ngx-datatable-column>
+    </ngx-datatable>
+</form>

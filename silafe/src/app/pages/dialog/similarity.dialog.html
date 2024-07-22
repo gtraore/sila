@@ -1,0 +1,41 @@
+<div mat-dialog-title>{{data.title}}</div>
+
+<div class="mat-dialog-body">
+    <mat-dialog-content>
+        <div fxLayout="row">
+            <div fxFlex="100" class="px-2 mb-3 text-center">
+                {{data.message}}
+            </div>
+        </div>
+    </mat-dialog-content>
+
+    <mat-dialog-content *ngFor="let item of data.list" >
+        <div fxLayout="row">
+            <div fxFlex="100" class="px-2 mb-3 text-center">
+                {{item.matricule}} {{item.name}} {{item.firstNames}}
+            </div>
+        </div>
+    </mat-dialog-content>
+
+    <div mat-dialog-actions fxLayout="row" fxLayoutAlign="end" class="px-2">
+        <div class="cancelAction">
+            <button mat-raised-button #cancelButton 
+                (click)="onClose()"
+                (keydown.arrowright)="submitButton.focus()">
+                {{data.cancelBtnText ? data.cancelBtnText : 'Annuler'}}
+            </button>
+        </div>
+        <div class="submitAction">
+            <button mat-raised-button #submitButton
+                color="primary" 
+                (keydown.arrowleft)="cancelButton.focus()"
+                [mat-dialog-close]="true">
+                {{data.confirmBtnText ? data.confirmBtnText : 'Continuer'}}
+            </button>
+        </div>
+    </div>
+</div>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+    <mat-icon>close</mat-icon>
+</button>

@@ -1,0 +1,7 @@
+.line {
+    stroke-width: 6px;
+  }
+
+  [ngx-charts-line-series]:nth-child(odd) .line {
+    stroke-dasharray: 5 !important;
+  }

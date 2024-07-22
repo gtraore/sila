@@ -1,0 +1,157 @@
+<app-content-header 
+    [customIcon]="'icon-online-learning'" 
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-3 content-toolbar">
+        <div fxLayout="row">
+            <button mat-button type="button" (click)="ajouterEleve()" *ngIf="!isCreation">
+                <mat-icon>edit</mat-icon> Ajouter élève
+            </button>
+        </div>
+        <div fxLayout="row">
+            <button mat-button type="submit">
+                <mat-icon>save</mat-icon> Enregistrer
+            </button>
+        </div>
+    </mat-toolbar>
+
+    <div fxLayout="column" class="m-3">
+        <mat-accordion>
+            <mat-expansion-panel [expanded]="step === 0" (opened)="setStep(0)" hideToggle="true">
+                <mat-expansion-panel-header class="px-3">
+                    <mat-panel-title>Informations</mat-panel-title>
+                    <mat-icon>person</mat-icon>
+                </mat-expansion-panel-header>
+                
+                <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Nom *" formControlName="name" autofocus="true">
+                            <mat-error *ngIf="form.controls.name.errors?.required">Le nom est requis</mat-error>
+                            <mat-error *ngIf="form.controls.name.hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+                            <mat-error *ngIf="form.controls.name.hasError('maxlength')">Le nom doit avoir un maximum de 255 caractères</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div *ngIf="!isCreation" fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-slide-toggle formControlName="status" class="my-3" labelPosition="before">
+                            {{form.controls.status.value ? 'Actif' : 'Inactif'}}
+                        </mat-slide-toggle>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Prénoms *" formControlName="firstNames" autofocus="true">
+                            <mat-error *ngIf="form.controls.firstNames.errors?.required">Les prénoms sont requis</mat-error>
+                            <mat-error *ngIf="form.controls.firstNames.hasError('minlength')">Les prénoms doivent avoir un minimum de 2 caractères</mat-error>
+                            <mat-error *ngIf="form.controls.firstNames.hasError('maxlength')">Les prénoms doivent avoir un maximum de 255 caractères</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <autocomplete placeholder="Nationalité *" [values]="countriesList" 
+                            idField="name" valueField="name" formControlName="nationality" [required]="true">
+                        </autocomplete>
+                    </div>
+    
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Profession *" formControlName="occupation" autofocus="true">
+                            <mat-error *ngIf="form.controls.occupation.errors?.required">La profession est requise</mat-error>
+                            <mat-error *ngIf="form.controls.occupation.hasError('minlength')">La profession doit avoir un minimum de 2 caractères</mat-error>
+                            <mat-error *ngIf="form.controls.occupation.hasError('maxlength')">La profession doit avoir un maximum de 255 caractères</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Adresse" formControlName="address" autofocus="true">
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Tél portable" formControlName="mobilePhone" autofocus="true">
+                            <mat-error *ngIf="form.controls.mobilePhone.hasError('pattern')">Le numéro de téléphone portable n'a pas le bon format</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Tél fixe" formControlName="homePhone" autofocus="true">
+                            <mat-error *ngIf="form.controls.homePhone.hasError('pattern')">Le numéro de téléphone fixe n'a pas le bon format</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Email" formControlName="email" autofocus="true">
+                            <mat-error *ngIf="form.controls.email.hasError('invalidEmail')">Le format de l'email est invalide</mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+                
+                <mat-action-row class="mx-3 px-0" *ngIf="!isCreation">
+                    <button mat-raised-button type="button" color="primary" (click)="nextStep()">Suivant</button>
+                </mat-action-row>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel [expanded]="step === 1" (opened)="setStep(1)" hideToggle="true" *ngIf="!isCreation">
+                <mat-expansion-panel-header class="px-3">
+                    <mat-panel-title>Élèves</mat-panel-title>
+                    <mat-icon>people</mat-icon>
+                </mat-expansion-panel-header> 
+                
+                <ngx-datatable
+                    #table
+                    class="material mx-3"
+                    [limit]="10"
+                    [columnMode]="'force'"
+                    [headerHeight]="50"
+                    [footerHeight]="50"
+                    [rowHeight]="'auto'"
+                    [rows]="studentsList"
+                    [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}">
+
+                    <ngx-datatable-column name="Matricule">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.matricule}}</ng-template>
+                    </ngx-datatable-column>
+                    
+                    <ngx-datatable-column name="Nom">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Prénoms">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.firstNames}}</ng-template>
+                    </ngx-datatable-column>
+        
+                    <ngx-datatable-column name="Date de naissance">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.birthDate}}</ng-template>
+                    </ngx-datatable-column>
+                    
+                    <ngx-datatable-column name="Classe actuelle">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{row.actualClassName}}</ng-template>
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column name="Relation">
+                        <ng-template let-row="row" ngx-datatable-cell-template>{{toRelationTypeName(row.type)}}</ng-template>
+                    </ngx-datatable-column>
+  
+                    <ngx-datatable-column name="Action" [sortable]="false">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            <a (click)="openStudent(row)" class="orange-color">Ouvrir</a>
+                        </ng-template>
+                    </ngx-datatable-column>
+                </ngx-datatable>
+                
+                <mat-action-row class="mx-3 px-0">
+                    <button mat-raised-button color="primary" (click)="save()">Enregistrer</button>
+                </mat-action-row>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>       
+</form>

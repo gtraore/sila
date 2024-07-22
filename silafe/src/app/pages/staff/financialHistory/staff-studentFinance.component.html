@@ -1,0 +1,149 @@
+<app-content-header 
+    [customIcon]="'icon-money'"
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<form [formGroup]="form">
+    <mat-card class="m-3 p-2">
+        <mat-card-content>
+            <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">                
+                <div fxFlex="100" fxFlex.gt-xs="33" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Année scolaire" formControlName="academicYear" (selectionChange)="onAcademicYearSelected()">
+                            <mat-option *ngFor="let academicYear of academicYears" [value]="academicYear.id">
+                                {{academicYear.name}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100" fxFlex.gt-xs="33" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Frais" formControlName="costs" multiple>
+                            <mat-option #allSelected (click)="toggleAllFraisOptionsSelection()" [value]="0">Tous</mat-option>
+                            <mat-option *ngFor="let cost of costsList" [value]="cost.id" (click)="togglePerOneFraisOptions(allSelected.viewValue)">
+                                {{cost.fullName}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</form>
+
+<div *ngIf="studentSelected" class="p-2">
+    <mat-card class="mat-card-p-0 mx-3 mb-3">
+        <mat-card-content class="p-2">
+            <div fxFlex="100" fxFlex.gt-xs="100" class="studentInfo">
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Matricule : </span>
+                    <span>&nbsp;{{selectedStudent.matricule}}</span>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Nom : </span>
+                    <span>&nbsp;{{selectedStudent.name}}</span>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Prénom : </span>
+                    <span>&nbsp;{{selectedStudent.firstNames}}</span>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Reste à payer total : </span>
+                    <span>&nbsp;{{selectedStudent.debit| number:'1.0-2':'fr' }} FCFA</span>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Crédit total : </span>
+                    <span>&nbsp;{{selectedStudent.credit| number:'1.0-2':'fr' }} FCFA</span>
+                </div>
+                <div class="text-bold" fxLayoutAlign="center center">
+                    <span class="orange-color">Total sélectionné : </span>
+                    <span>&nbsp;{{subtotal| number:'1.0-2':'fr' }} FCFA</span>
+                </div>
+            </div>
+        </mat-card-content>
+        <mat-card-content *ngFor="let cost of selectedCosts" class="p-2">
+            <table style="width: 100%;">
+                <tr fxFlex="100" fxFlex.gt-xs="100" class="studentInfo">
+                    <td fxFlex="100" fxFlex.gt-xs="50" >
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Frais : </span>
+                            <span>&nbsp;{{cost.name}}</span>
+                        </div>
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Année : </span>
+                            <span>&nbsp;{{cost.academicYearName}}</span>
+                        </div>
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Montant : </span>
+                            <span>&nbsp;{{cost.amount| number:'1.0-2':'fr' }} FCFA</span>
+                        </div>
+                    </td>
+                    <td fxFlex="100" fxFlex.gt-xs="50">
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Part Ambassade : </span>
+                            <span>&nbsp;{{cost.ambassyAmount| number:'1.0-2':'fr' }} FCFA</span>
+                        </div>
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Part parent : </span>
+                            <span>&nbsp;{{cost.parentAmount| number:'1.0-2':'fr' }} FCFA</span>
+                        </div>
+                        <div class="text-bold" fxLayoutAlign="center center">
+                            <span class="orange-color">Reste à payer : </span>
+                            <span>&nbsp;{{cost.debit| number:'1.0-2':'fr' }} FCFA</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </mat-card-content>
+    </mat-card>
+</div>
+<div *ngIf="studentSelected">
+    <ngx-datatable
+        class="material mx-3"
+        [limit]="10"
+        [columnMode]="'force'"
+        [headerHeight]="50"
+        [footerHeight]="50"
+        [rowHeight]="'auto'"
+        [rows]="transactionsList"
+        [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}">
+
+        <ngx-datatable-column name="Rapprochement">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{toMatched(row.matched)}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Date">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.date}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Type">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.type}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Frais">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.cost}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Montant (FCFA)">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.amount}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Provenance">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.paymentType}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Référence externe">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.externalReference}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Date référence">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.referenceDate}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Numéro">
+            <ng-template let-row="row" ngx-datatable-cell-template>{{row.yearNumber}}</ng-template>
+        </ngx-datatable-column>
+    </ngx-datatable>
+</div>

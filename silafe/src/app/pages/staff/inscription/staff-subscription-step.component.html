@@ -1,0 +1,172 @@
+<app-content-header 
+    [customIcon]="'icon-price'"
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+<ng-container>
+    <mat-card class="mat-card-p-0 m-3">
+        <mat-card-header fxLayoutAlign="center">
+            <mat-card-title class="my-2">Abonnement des élèves aux services</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form [formGroup]="form">
+                <div fxLayout.lt-sm="column">
+                    <table style="width: 100%;">
+                        <tr>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+                                <span *ngIf="selectedCost">Vous pouvez filtrer les élèves selon les critères suivants</span>             
+                            </td>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+                                <span>Selectionnez ici la section puis le frais dans lequel l'abonnement doit être effectué</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2" fxLayoutAlign="space-between">
+                                <div *ngIf="selectedCost" fxFlex.gt-xs="100">
+                                    <mat-form-field class="w-100">
+                                        <input matInput formControlName="matricule" placeholder="Recherche par matricule..." (keyup)="onFilterSelected()">
+                                    </mat-form-field>
+                                </div>
+                            </td>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+                                <mat-form-field class="w-100">
+                                    <mat-select placeholder="Section" formControlName="section" (selectionChange)="onSectionSelected()">
+                                        <mat-option *ngFor="let section of sections" [value]="section.id">
+                                            {{section.name}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2" fxLayoutAlign="space-between">
+                                <div *ngIf="selectedCost" fxFlex.gt-xs="48">
+                                    <mat-form-field class="w-100">
+                                        <input matInput #name formControlName="name" placeholder="Recherche par nom..." (keyup)="onFilterSelected()">
+                                    </mat-form-field>
+                                </div>
+                                <div *ngIf="selectedCost" fxFlex.gt-xs="48">
+                                    <mat-form-field class="w-100">
+                                        <input matInput #firstNames formControlName="firstNames" placeholder="Recherche par prénoms..." (keyup)="onFilterSelected()">
+                                    </mat-form-field>
+                                </div>    
+                            </td>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+                                <mat-form-field class="w-100">
+                                    <mat-select placeholder="Niveau" formControlName="level" (selectionChange)="onLevelSelected()">
+                                        <mat-option *ngFor="let level of levels" [value]="level.id">
+                                            {{level.name}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2" fxLayoutAlign="space-between">  
+                                <div *ngIf="selectedCost" fxFlex.gt-xs="48">
+                                    <mat-form-field class="w-100">
+                                        <mat-select placeholder="Réduction" formControlName="discount" (selectionChange)="onFilterSelected()">
+                                            <mat-option *ngFor="let discount of discountList" [value]="discount.code">
+                                                {{discount.name}}
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>  
+                                <div *ngIf="selectedCost" fxFlex.gt-xs="48">
+                                    <mat-form-field class="w-100">
+                                        <mat-select placeholder="Statut" formControlName="status" (selectionChange)="onFilterSelected()">
+                                            <mat-option *ngFor="let status of statusList" [value]="status.code">
+                                                {{status.name}}
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>             
+                            </td>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+                                <mat-form-field class="w-100">
+                                    <mat-select placeholder="Frais" formControlName="cost" (selectionChange)="onCostSelected()">
+                                        <mat-option *ngFor="let cost of costsList" [value]="cost.id">
+                                            {{cost.fullName}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2">                
+                            </td>
+                            <td fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+                                <div *ngIf="selectedCost">
+                                    <button mat-raised-button color="primary" (click)="updateSubscritption()" [disabled]="updateInProgress" class="pull-right mb-3">
+                                        <mat-icon>save</mat-icon> Enregistrer
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bg-blue" *ngIf="selectedCost">
+        <mat-card-content id="toSubscribeContent" dragula="subscritptionCards" [(dragulaModel)]="students" class="bag" >     
+            <div fxLayout="row wrap" fxLayout.xs="column" class="p-2">
+                <div *ngFor="let student of students; let i=index" fxFlex="33.3" class="p-2">
+                    <mat-card>
+                        <mat-card-header class="py-2" *ngIf="student" style="padding-left: 10px;">
+                            <img *ngIf="student.photoPath" mat-card-avatar src="{{student.photoPath}}" alt="user-image">
+                            <mat-card-title class="m-0">{{student.name}} {{student.firstNames}}</mat-card-title>
+                        </mat-card-header>
+
+                        <mat-card-content *ngIf="student && student.id" class="px-2 pb-2">
+                            <mat-slide-toggle [checked]="student.subscribed" [(ngModel)]="student.subscribed" class="my-3" labelPosition="after">
+                                {{student.subscribed ? 'Abonné(e)' : 'Non abonné(e)'}}
+                            </mat-slide-toggle>
+                            <table>
+                                <tr>
+                                    <td>
+                                        <div>Matricule</div>
+                                    </td>
+                                    <td>
+                                        <div>: {{student.matricule}}</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div>Date de naissance</div>
+                                    </td>
+                                    <td>
+                                        <div>: {{student.birthDate}}</div>
+                                    </td>
+                                </tr>
+                                <tr *ngIf="isAdminOrFinancial">
+                                    <td>
+                                        <div>Montant (en F CFA)</div>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            : <input type="text" style="width: 100px;" [(ngModel)]="student.totalAmount" [ngModelOptions]="{standalone: true}">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr *ngIf="isAdminOrFinancial">
+                                    <td>
+                                        <div>Réduction (en %)</div>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            : <input type="text" style="width: 100px;" [(ngModel)]="student.reduction" [ngModelOptions]="{standalone: true}">
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</ng-container>

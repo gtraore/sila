@@ -1,0 +1,53 @@
+<app-content-header 
+    [customIcon]="'icon-track'"
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-3 content-toolbar">
+            <div fxLayout="row"></div>
+            <div fxLayout="row">
+                <button mat-button type="submit">
+                    <mat-icon>save</mat-icon> Enregistrer
+                </button>
+            </div>
+        </mat-toolbar>
+    
+        <mat-card class="m-3 p-2">
+            <mat-card-content>
+                <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">
+                    <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Nom complet du proviseur(e)*" formControlName="proviseurName" autofocus="true">
+                            <mat-error *ngIf="form.controls.proviseurName.errors?.required">Le nom complet est requis</mat-error>
+                            <mat-error *ngIf="form.controls.proviseurName.hasError('minlength')">Le nom complet doit avoir un minimum de 3 caractères</mat-error>
+                            <mat-error *ngIf="form.controls.proviseurName.hasError('maxlength')">Le nom complet doit avoir un maximum de 255 caractères</mat-error>
+                        </mat-form-field>
+                    </div>
+                    
+                    <div fxFlex="100" fxFlex.sm="50" fxFlex.gt-sm="33.3" class="px-2">
+                        <div class="mat-radio-group-container" >
+                            <mat-radio-group formControlName="proviseurSex" class="w-100">
+                                <label>Sexe</label>
+                                <mat-radio-button value="masculin">Masculin</mat-radio-button>
+                                <mat-radio-button value="feminin">Féminin</mat-radio-button>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+
+                    <div fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+                        <mat-form-field class="w-100">
+                            <input matInput placeholder="Signatures pour autorisation de paiement *" formControlName="paymentAuth" autofocus="true">
+                            <mat-error *ngIf="form.controls.paymentAuth.errors?.required">La signature est requise</mat-error>
+                            <mat-error *ngIf="form.controls.paymentAuth.hasError('minlength')">La signature doit avoir un minimum de 3 caractères</mat-error>
+                            <mat-error *ngIf="form.controls.paymentAuth.hasError('maxlength')">La signature doit avoir un maximum de 255 caractères</mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </form>
+    

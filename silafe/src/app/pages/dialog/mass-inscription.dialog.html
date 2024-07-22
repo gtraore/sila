@@ -1,0 +1,37 @@
+<div mat-dialog-title>{{ title }}</div>
+
+<form [formGroup]="form" class="mat-dialog-body">
+    <mat-dialog-content>
+        <div fxLayout="row">
+            <div fxFlex="100" fxFlex.gt-xs="100" class="px-2">
+                <div class="w-100">
+                    <input type="file" name="file" (change)="onFileChange($event)"
+                        placeholder="Sélectionnez le fichier" accept=".xls,.xlsx">
+                    <mat-error *ngIf="fileMissing">Le fichier est requis</mat-error>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+
+    <div mat-dialog-actions fxLayout="row" fxLayoutAlign="end" class="px-2">
+        <div class="cancelAction">
+            <button mat-raised-button #cancelButton 
+                (click)="onClose()"
+                (keydown.arrowright)="submitButton.focus()">
+                Annuler
+            </button>
+        </div>
+        <div class="submitAction">
+            <button mat-raised-button #submitButton
+                color="primary" 
+                (keydown.arrowleft)="cancelButton.focus()"
+                (click)="onConfirm()">
+                Ok
+            </button>
+        </div>
+    </div>
+</form>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+    <mat-icon>close</mat-icon>
+</button>

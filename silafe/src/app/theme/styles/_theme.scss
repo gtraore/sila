@@ -1,0 +1,37 @@
+@import '~@angular/material/theming';
+@import 'typography';
+@import 'theme-reset';
+
+$sila-typography: mat-custom-typography-config();
+@include mat-core($sila-typography);
+
+.app{
+    &.sila-blue{
+        @import "skins/sila-blue";
+        @include angular-material-theme($sila-theme);
+        @include theme-reset($sila-theme, $sila-typography);
+
+        .bg-green {
+            background-color: $green-color;
+            color: white;
+        }
+        .bg-blue {
+            background-color: $blue-color;
+            color: white;
+        }
+        .bg-orange {
+            background-color: $orange-color;
+            color: white;
+        }
+        .bg-deep-orange {
+            background-color: $deep-orange-color;
+            color: white;
+        }
+        .green-color {
+            color: $green-color;
+        }
+        .orange-color {
+            color: $orange-color;
+        }
+    }
+}

@@ -1,0 +1,35 @@
+<app-content-header 
+    [customIcon]="'icon-target'"
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<mat-card class="importResult mat-card-p-0 m-3">
+    <mat-card-content (click)="onClickMassInscriptionButton()">
+        <div fxLayout="column" class="p-2">
+            <div fxFlex="100" class="p-2 text" fxLayoutAlign="center" >
+                Effectuez des inscriptions en masse maintenant!
+            </div>
+
+            <div fxFlex="100" class="p-2" fxLayoutAlign="center">
+                <span class="icon-target"></span>
+            </div>
+
+            <div fxFlex="100" class="p-2 text" fxLayoutAlign="center" >
+                Cliquez ici pour commencer
+            </div>
+
+            <div fxFlex="100" class="p-2" fxLayoutAlign="center">
+                <span class="imageType">XLS</span>
+                <span class="imageType">XLSX</span>
+                <span class="imageType">CSV</span>
+            </div>
+
+            <div fxFlex="100" class="p-2" fxLayout="column" fxLayoutAlign="center center" *ngIf="importingIndicator">
+                <span>{{imported}} sur {{totalToimport}} traitées...</span>
+                <span *ngIf="showWarningMessage" class="warn-color">Ne pas quitter ou actualiser la page</span>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>

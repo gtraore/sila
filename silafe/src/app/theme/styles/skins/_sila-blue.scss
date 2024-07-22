@@ -1,0 +1,5 @@
+$sila-primary: mat-palette($mat-light-blue, 700, 100, 800);
+$sila-accent: mat-palette($mat-red, 800, 200, 900);
+$sila-warn: mat-palette($mat-red, 500, 100, 800);
+
+$sila-theme: mat-light-theme($sila-primary, $sila-accent, $sila-warn);

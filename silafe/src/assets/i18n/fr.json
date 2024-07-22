@@ -1,0 +1,13 @@
+{
+    "Connection": "Connexion",
+    "Identifier": "Identifiant",
+    "IdentifierIsRequired": "L'identifiant est requis",
+    "IdentifierMinChar": "L'identifiant doit avoir un minimum de 3 caractères",
+    "IdentifierMaxChar": "L'identifiant doit avoir un maximum de 255 caractères",
+    "Password": "Mot de passe",
+    "PasswordIsRequired": "Le mot de passe est requis",
+    "PasswordMinChar": "Le mot de passe doit avoir un minimum de 6 caractères",
+    "PasswordMaxChar": "Le mot de passe doit avoir un maximum de 60 caractères",
+    "ForgotPassword": "Mot de passe oublié? Récupérez-le!",
+    "Connect": "ME CONNECTER"
+}

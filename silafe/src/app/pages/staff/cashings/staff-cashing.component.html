@@ -1,0 +1,69 @@
+<app-content-header 
+    [customIcon]="'icon-price'" 
+    [title]="title" 
+    [hideBreadcrumb]="false"
+    [hasBgImage]="true" 
+    [class]="'pb-4'"></app-content-header>  
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-toolbar fxLayout="row" fxLayoutAlign="space-between center" class="px-3 content-toolbar">
+        <div fxLayout="row"></div>
+        <div fxLayout="row">
+            <button mat-button type="submit">
+                <mat-icon>save</mat-icon> Enregistrer
+            </button>
+        </div>
+    </mat-toolbar>
+
+    <mat-card class="m-3 p-2">
+        <mat-card-content>
+            <div fxLayout="column" fxLayout.gt-xs="row wrap" class="pt-2">
+			
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-slide-toggle formControlName="matched" class="my-3" labelPosition="before">
+                        {{form.controls.matched.value ? 'Apparié' : 'Non apparié'}}
+                    </mat-slide-toggle>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput placeholder="Numéro interne" formControlName="yearNumber" autofocus="true" readonly>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput placeholder="Montant *" formControlName="amount" autofocus="true" readonly>
+                        <mat-error *ngIf="form.controls.amount.errors?.required">Le montant est requis</mat-error>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <mat-select placeholder="Provenance *" formControlName="paymentType" autofocus="true">
+                            <mat-option *ngFor="let paymentType of paymentTypeList" [value]="paymentType">
+                                {{paymentType}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="form.controls.paymentType.errors?.required">La provenance est requise</mat-error>
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+                    <mat-form-field class="w-100">
+                        <input matInput placeholder="Référence externe" formControlName="externalReference" autofocus="true">
+                    </mat-form-field>
+                </div>
+                
+                <div fxFlex="100" fxFlex.gt-xs="50" class="px-2">
+					<mat-form-field class="w-100">
+						<mat-icon matPrefix class="mat-icon-sm mb-2 mr-2 secondary-text-color">calendar_today</mat-icon>
+						<input matInput [matDatepicker]="referenceDate" formControlName="referenceDate" placeholder="Date de référnce" >
+						<mat-datepicker-toggle matSuffix [for]="referenceDate"></mat-datepicker-toggle>
+						<mat-datepicker #referenceDate disabled="false"></mat-datepicker>
+					</mat-form-field>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</form>
